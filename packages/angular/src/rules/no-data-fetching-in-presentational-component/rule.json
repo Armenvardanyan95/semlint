@@ -1,18 +1,18 @@
 {
   "id": "angular/no-data-fetching-in-presentational-component",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "languages": ["typescript"],
   "description": "Flags clearly presentational Angular UI components that directly fetch data (HttpClient, httpResource, fetch, API services) or couple to global state stores instead of receiving data via inputs and emitting outputs.",
   "message": "Presentational UI component appears to fetch data or inject global state directly; pass data via inputs and emit events via outputs, keeping data fetching in container/page components.",
   "promptTemplate": "Classify whether this Angular @Component is a presentational UI component improperly fetching data (HttpClient, httpResource, fetch, domain API/data services) or injecting a global Store/Facade. Smart containers/pages/views/dashboards/shells, feature-action dialogs/modals/forms, and presentational components injecting only UI/routing/i18n/form/theme/parent-host infrastructure pass. Reply 0 for PASS or 1 for FAIL.",
   "defaultThreshold": 0.85,
-  "temperature": 0.6682,
+  "temperature": 0.9123,
   "baseModel": {
     "id": "google/gemma-3-270m-it",
     "sha256": "0ef57d2c838458a1952664260dcba38e5bdda37494f3af732f06e4add24068e3"
   },
   "adapter": {
-    "url": "https://github.com/Armenvardanyan95/semlint/releases/download/angular-no-data-fetching-in-presentational-component-v0.1.0/angular-no-data-fetching-in-presentational-component.f16.gguf",
-    "sha256": "4c91c1951908da77a5f1372692cc240bdd7869c6a6dff3acaed3655dc54cbedc"
+    "url": "https://github.com/Armenvardanyan95/semlint/releases/download/angular-no-data-fetching-in-presentational-component-v0.2.0/angular-no-data-fetching-in-presentational-component.f16.gguf",
+    "sha256": "835a9420a42c26a1059cdf52d6a47f060d2f3ade999a1bd5338d8c8a3d0d527e"
   }
 }
