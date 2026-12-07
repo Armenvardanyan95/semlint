@@ -1,18 +1,18 @@
 {
   "id": "ngrx/action-as-event",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "languages": ["typescript"],
   "description": "Flags NgRx actions phrased as imperative commands instead of past-tense events (strict Good Action Hygiene).",
   "message": "NgRx action looks like an imperative command; describe a unique event that happened instead.",
   "promptTemplate": "Classify whether this NgRx action violates Good Action Hygiene by being phrased as an imperative command instead of a past-tense event. API outcome actions ending in Success or Failure pass. Reply 0 for PASS (event) or 1 for FAIL (command).",
   "defaultThreshold": 0.85,
-  "temperature": 0.7401,
+  "temperature": 0.7994,
   "baseModel": {
     "id": "google/gemma-3-270m-it",
     "sha256": "0ef57d2c838458a1952664260dcba38e5bdda37494f3af732f06e4add24068e3"
   },
   "adapter": {
-    "url": "https://github.com/Armenvardanyan95/semlint/releases/download/ngrx-action-as-event-v0.2.0/ngrx-action-as-event.f16.gguf",
-    "sha256": "b31495f38f49ba6665a22f562d552a414e7ab613ffa3449bc6900f93def134fd"
+    "url": "https://github.com/Armenvardanyan95/semlint/releases/download/ngrx-action-as-event-v0.2.1/ngrx-action-as-event.f16.gguf",
+    "sha256": "0bbc1b572dea24243be4b54457d3f1b5fae8933d4f74e75dc4800a704d99a5f8"
   }
 }

@@ -6,7 +6,7 @@ export { actionAsEventExtractor };
 
 export const ngrxRulePack: RulePack = {
   namespace: "ngrx",
-  version: "0.2.0",
+  version: "0.2.1",
   rules: [
     {
       metadata: actionAsEventMeta as RuleMetadata,
