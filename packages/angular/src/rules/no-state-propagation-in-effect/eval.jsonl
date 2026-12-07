@@ -1,0 +1,120 @@
+{"snippet": "effect(() => {\n  this.discountedTotal.set(this.price() * (1 - this.couponRate()));\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  this.activeMembers.set(this.members().filter(m => m.active));\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  this.initials.set(`${this.first()[0] ?? ''}${this.last()[0] ?? ''}`.toUpperCase());\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  this.isEmpty.set(this.notifications().length === 0);\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  this.remainingBudget.set(this.monthlyLimit() - this.spentAmount());\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  this.pageCount.set(Math.ceil(this.totalRecords() / this.pageSize()));\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  this.overtimeHours.set(Math.max(0, this.loggedHours() - 40));\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  const items = this.invoices();\n  this.unpaidTotal.set(items.filter(i => !i.paid).reduce((a, b) => a + b.amount, 0));\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  this.tagList.set(this.rawTags().split(',').map(t => t.trim()).filter(Boolean));\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  this.canPublish.set(this.title().length > 3 && this.body().length > 20);\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  this.hasSelection.set(this.checkedIds().size > 0);\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  this.percentComplete.set(Math.round((this.completedSteps() / this.totalSteps()) * 100));\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  this.groupedTickets.set(groupByStatus(this.tickets()));\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  this.isOverdue.set(this.dueDate() < this.today());\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  this.netSalary.set(this.grossPay() - this.withholdingTax());\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  this.badgeVariant.set(this.priority() === 'high' ? 'danger' : 'neutral');\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  this.visibleAlerts.set(this.alerts().slice(0, this.maxVisible()));\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  this.viewModel.update(vm => ({ ...vm, total: this.items().length, ready: !this.busy() }));\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  this.stats.update(s => ({ ...s, avg: this.sum() / Math.max(1, this.count()) }));\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  this.slug.set(this.articleTitle().toLowerCase().replace(/\\s+/g, '-'));\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  this.region();\n  this.warehouseId.set(null);\n})", "label": 1, "category": "linked-signal-antipattern"}
+{"snippet": "effect(() => {\n  const plans = this.availablePlans();\n  this.selectedPlan.set(plans[0]);\n})", "label": 1, "category": "linked-signal-antipattern"}
+{"snippet": "effect(() => {\n  this.projectId();\n  this.selectedSprint.set(null);\n  this.searchText.set('');\n})", "label": 1, "category": "linked-signal-antipattern"}
+{"snippet": "effect(() => {\n  const branches = this.branches();\n  if (!branches.some(b => b.id === this.activeBranchId())) {\n    this.activeBranchId.set(branches[0]?.id ?? '');\n  }\n})", "label": 1, "category": "linked-signal-antipattern"}
+{"snippet": "effect(() => {\n  this.currency();\n  this.amountInput.set(0);\n})", "label": 1, "category": "linked-signal-antipattern"}
+{"snippet": "effect(() => {\n  this.accountId();\n  this.selectedCardId.set(undefined);\n})", "label": 1, "category": "linked-signal-antipattern"}
+{"snippet": "effect(() => {\n  const sizes = this.productSizes();\n  this.chosenSize.set(sizes.includes(this.chosenSize()) ? this.chosenSize() : sizes[0]);\n})", "label": 1, "category": "linked-signal-antipattern"}
+{"snippet": "effect(() => {\n  this.semester();\n  this.courseFilter.set('all');\n})", "label": 1, "category": "linked-signal-antipattern"}
+{"snippet": "effect(() => {\n  this.tenantId();\n  this.pageIndex.set(0);\n})", "label": 1, "category": "linked-signal-antipattern"}
+{"snippet": "effect(() => {\n  const roles = this.orgRoles();\n  this.defaultRole.set(roles[0] ?? 'viewer');\n})", "label": 1, "category": "linked-signal-antipattern"}
+{"snippet": "effect(() => {\n  const orderId = this.orderId();\n  this.loadingOrder.set(true);\n  this.orderApi.getById(orderId).subscribe(order => {\n    this.orderDetail.set(order);\n    this.loadingOrder.set(false);\n  });\n})", "label": 1, "category": "resource-antipattern"}
+{"snippet": "effect(() => {\n  const orgId = this.orgId();\n  this.http.get<Member[]>(`/api/orgs/${orgId}/members`).subscribe(list => this.members.set(list));\n})", "label": 1, "category": "resource-antipattern"}
+{"snippet": "effect(() => {\n  const term = this.lookupTerm();\n  fetch(`/api/customers?q=${encodeURIComponent(term)}`).then(r => r.json()).then(rows => this.customers.set(rows));\n})", "label": 1, "category": "resource-antipattern"}
+{"snippet": "effect(() => {\n  const patientId = this.patientId();\n  this.recordsApi.loadHistory(patientId).subscribe({\n    next: h => this.history.set(h),\n    error: e => this.loadError.set(e.message),\n  });\n})", "label": 1, "category": "resource-antipattern"}
+{"snippet": "effect(() => {\n  const repo = this.selectedRepo();\n  this.loadingCommits.set(true);\n  this.gitService.fetchCommits(repo).subscribe(c => {\n    this.commits.set(c);\n    this.loadingCommits.set(false);\n  });\n})", "label": 1, "category": "resource-antipattern"}
+{"snippet": "effect(() => {\n  const dealId = this.dealId();\n  this.crmApi.fetchNotes(dealId).subscribe(notes => this.dealNotes.set(notes));\n})", "label": 1, "category": "resource-antipattern"}
+{"snippet": "effect(() => {\n  const shipmentId = this.shipmentId();\n  this.carrierClient.track(shipmentId).subscribe(status => this.trackingInfo.set(status));\n})", "label": 1, "category": "resource-antipattern"}
+{"snippet": "effect(() => {\n  const courseId = this.courseId();\n  this.lmsApi.getLessons(courseId).subscribe(lessons => this.lessons.set(lessons));\n})", "label": 1, "category": "resource-antipattern"}
+{"snippet": "effect(() => {\n  const filter = this.reportFilter();\n  this.reportsService.query(filter).subscribe(rows => this.reportRows.set(rows));\n})", "label": 1, "category": "resource-antipattern"}
+{"snippet": "effect(() => {\n  const sku = this.activeSku();\n  this.inventoryApi.checkStock(sku).subscribe(qty => this.availableStock.set(qty));\n})", "label": 1, "category": "resource-antipattern"}
+{"snippet": "effect(() => {\n  this.canSubmit = this.username().length >= 3 && !this.submitting();\n})", "label": 1, "category": "plain-field-mirror"}
+{"snippet": "effect(() => {\n  this.formattedTotal = `$${(this.cents() / 100).toFixed(2)}`;\n})", "label": 1, "category": "plain-field-mirror"}
+{"snippet": "effect(() => {\n  this.openBugCount = this.issues().filter(i => i.state === 'open').length;\n})", "label": 1, "category": "plain-field-mirror"}
+{"snippet": "effect(() => {\n  this.isEligible = this.age() >= 18 && this.verified();\n})", "label": 1, "category": "plain-field-mirror"}
+{"snippet": "effect(() => {\n  this.fullAddress = `${this.street()}, ${this.city()} ${this.zip()}`;\n})", "label": 1, "category": "plain-field-mirror"}
+{"snippet": "effect(() => {\n  this.hasDiscount = this.couponCode().trim().length > 0;\n})", "label": 1, "category": "plain-field-mirror"}
+{"snippet": "effect(() => {\n  this.filteredTags = this.tags().filter(t => t.startsWith(this.prefix()));\n})", "label": 1, "category": "plain-field-mirror"}
+{"snippet": "effect(() => {\n  this.summaryLine = `${this.completed()} of ${this.total()} tasks done`;\n})", "label": 1, "category": "plain-field-mirror"}
+{"snippet": "effect(() => {\n  this.isMaxReached = this.attachments().length >= this.limit();\n})", "label": 1, "category": "plain-field-mirror"}
+{"snippet": "effect(() => {\n  this.sortedCategories = [...this.categories()].sort();\n})", "label": 1, "category": "plain-field-mirror"}
+{"snippet": "effect(() => {\n  this.normalizedEmail.set(this.rawEmail().trim().toLowerCase());\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  this.itemCount.set(this.wishlist().length);\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  this.hasChanges.set(this.draft() !== this.saved());\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  this.selectedRange.set({ start: this.fromDate(), end: this.toDate() });\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  this.subtotalCents.set(this.unitPrice() * this.quantity());\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  localStorage.setItem('sidebar-collapsed', String(this.isCollapsed()));\n})", "label": 0, "category": "storage-side-effect"}
+{"snippet": "effect(() => {\n  localStorage.setItem('preferred-locale', this.locale());\n})", "label": 0, "category": "storage-side-effect"}
+{"snippet": "effect(() => {\n  sessionStorage.setItem('last-tab', this.activeTab());\n})", "label": 0, "category": "storage-side-effect"}
+{"snippet": "effect(() => {\n  if (this.token()) {\n    localStorage.setItem('auth_token', this.token()!);\n  } else {\n    localStorage.removeItem('auth_token');\n  }\n})", "label": 0, "category": "storage-side-effect"}
+{"snippet": "effect(() => {\n  document.title = `${this.pageHeading()} — Dashboard`;\n})", "label": 0, "category": "dom-side-effect"}
+{"snippet": "effect(() => {\n  document.documentElement.classList.toggle('dark', this.darkMode());\n})", "label": 0, "category": "dom-side-effect"}
+{"snippet": "effect(() => {\n  document.documentElement.lang = this.language();\n})", "label": 0, "category": "dom-side-effect"}
+{"snippet": "effect(() => {\n  document.body.style.overflow = this.modalOpen() ? 'hidden' : '';\n})", "label": 0, "category": "dom-side-effect"}
+{"snippet": "effect(() => {\n  this.renderer.setAttribute(this.host.nativeElement, 'aria-busy', String(this.loading()));\n})", "label": 0, "category": "dom-side-effect"}
+{"snippet": "effect(() => {\n  this.renderer.setStyle(this.progressEl.nativeElement, 'width', `${this.progress()}%`);\n})", "label": 0, "category": "dom-side-effect"}
+{"snippet": "effect(() => {\n  if (this.activeRowId()) {\n    this.rowEl?.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' });\n  }\n})", "label": 0, "category": "dom-side-effect"}
+{"snippet": "effect(() => {\n  if (this.shouldFocusInput()) {\n    this.searchInput()?.nativeElement.focus();\n  }\n})", "label": 0, "category": "dom-side-effect"}
+{"snippet": "effect(() => {\n  console.log('[Orders]', { status: this.status(), count: this.orders().length });\n})", "label": 0, "category": "logging-side-effect"}
+{"snippet": "effect(() => {\n  this.logger.debug('Pagination updated', { page: this.page(), size: this.size() });\n})", "label": 0, "category": "logging-side-effect"}
+{"snippet": "effect(() => {\n  this.logger.warn('Rate limit low', this.remainingQuota());\n})", "label": 0, "category": "logging-side-effect"}
+{"snippet": "effect(() => {\n  this.analytics.track('checkout_step_viewed', { step: this.currentStep() });\n})", "label": 0, "category": "analytics-side-effect"}
+{"snippet": "effect(() => {\n  this.telemetry.recordHistogram('table_rows', this.rows().length);\n})", "label": 0, "category": "analytics-side-effect"}
+{"snippet": "effect(() => {\n  this.metrics.gauge('active_filters', this.filters().length);\n})", "label": 0, "category": "analytics-side-effect"}
+{"snippet": "effect(() => {\n  this.echarts?.setOption({ xAxis: { data: this.labels() }, series: [{ data: this.values() }] });\n})", "label": 0, "category": "third-party-widget"}
+{"snippet": "effect(() => {\n  this.leafletMap?.setView([this.lat(), this.lng()], this.zoom());\n})", "label": 0, "category": "third-party-widget"}
+{"snippet": "effect(() => {\n  this.codeMirror?.dispatch({ changes: { from: 0, to: this.codeMirror.state.doc.length, insert: this.sourceCode() } });\n})", "label": 0, "category": "third-party-widget"}
+{"snippet": "effect(() => {\n  this.videoPlayer?.nativeElement && (this.videoPlayer.nativeElement.playbackRate = this.speed());\n})", "label": 0, "category": "third-party-widget"}
+{"snippet": "effect(() => {\n  this.agGridApi?.setGridOption('quickFilterText', this.quickFilter());\n})", "label": 0, "category": "third-party-widget"}
+{"snippet": "effect(() => {\n  this.quillEditor?.enable(!this.readOnly());\n})", "label": 0, "category": "third-party-widget"}
+{"snippet": "effect(() => {\n  this.d3Chart.updateData(this.seriesData(), this.granularity());\n})", "label": 0, "category": "third-party-widget"}
+{"snippet": "effect(() => {\n  this.userCache.set(this.currentUserId(), this.currentUser());\n})", "label": 0, "category": "map-set-hard-negative"}
+{"snippet": "effect(() => {\n  this.lookupMap.set(this.selectedKey(), this.selectedLabel());\n})", "label": 0, "category": "map-set-hard-negative"}
+{"snippet": "effect(() => {\n  this.memoCache.set(this.queryHash(), this.lastCount());\n})", "label": 0, "category": "map-set-hard-negative"}
+{"snippet": "effect(() => {\n  const qs = new URLSearchParams(window.location.search);\n  qs.set('sort', this.sortBy());\n  qs.set('dir', this.sortDir());\n  window.history.replaceState(null, '', `?${qs.toString()}`);\n})", "label": 0, "category": "url-params-hard-negative"}
+{"snippet": "effect(() => {\n  const formData = new FormData();\n  formData.set('locale', this.locale());\n  this.uploadBridge.configureDefaults(formData);\n})", "label": 0, "category": "formdata-hard-negative"}
+{"snippet": "effect(() => {\n  const reqHeaders = new Headers();\n  reqHeaders.set('X-Tenant-Id', this.tenantId());\n  this.graphqlClient.setHeaders(reqHeaders);\n})", "label": 0, "category": "headers-hard-negative"}
+{"snippet": "effect(() => {\n  this.httpCacheMap.set(this.endpoint(), { etag: this.etag(), ts: Date.now() });\n})", "label": 0, "category": "map-set-hard-negative"}
+{"snippet": "effect(() => {\n  this.visitedIds.add(this.currentArticleId());\n})", "label": 0, "category": "set-add-hard-negative"}
+{"snippet": "effect((onCleanup) => {\n  const timer = setTimeout(() => this.autoSaveService.flush(this.content()), 1500);\n  onCleanup(() => clearTimeout(timer));\n})", "label": 0, "category": "cleanup-side-effect"}
+{"snippet": "effect((onCleanup) => {\n  const ctrl = new AbortController();\n  this.streamClient.connect(this.roomId(), { signal: ctrl.signal });\n  onCleanup(() => ctrl.abort());\n})", "label": 0, "category": "cleanup-side-effect"}
+{"snippet": "effect((onCleanup) => {\n  const handler = (e: KeyboardEvent) => this.handleShortcut(e);\n  window.addEventListener('keydown', handler);\n  onCleanup(() => window.removeEventListener('keydown', handler));\n})", "label": 0, "category": "cleanup-side-effect"}
+{"snippet": "effect((onCleanup) => {\n  const io = new IntersectionObserver(entries => this.reportVisibility(entries));\n  io.observe(this.sentinel.nativeElement);\n  onCleanup(() => io.disconnect());\n})", "label": 0, "category": "cleanup-side-effect"}
+{"snippet": "effect((onCleanup) => {\n  const sub = this.notificationsSocket.join(this.teamId());\n  onCleanup(() => sub.leave());\n})", "label": 0, "category": "cleanup-side-effect"}
+{"snippet": "effect(() => {\n  this.socket.emit('presence:update', { status: this.presence(), userId: this.userId() });\n})", "label": 0, "category": "external-io"}
+{"snippet": "effect(() => {\n  this.broadcastChannel.postMessage({ type: 'THEME_SYNC', theme: this.theme() });\n})", "label": 0, "category": "external-io"}
+{"snippet": "effect(() => {\n  this.store.dispatch(filtersChanged({ status: this.status(), owner: this.owner() }));\n})", "label": 0, "category": "external-io"}
+{"snippet": "effect(() => {\n  if (this.savedSuccessfully()) {\n    this.snackBar.open('Settings saved', 'Close', { duration: 3000 });\n  }\n})", "label": 0, "category": "notification-side-effect"}
+{"snippet": "effect(() => {\n  if (this.fatalError()) {\n    this.toastService.showError(this.fatalError()!);\n  }\n})", "label": 0, "category": "notification-side-effect"}
+{"snippet": "effect(() => {\n  this.billingForm.patchValue({ plan: this.selectedPlan(), seats: this.seatCount() }, { emitEvent: false });\n})", "label": 0, "category": "reactive-forms-interop"}
+{"snippet": "effect(() => {\n  this.addressForm.patchValue(this.savedAddress(), { emitEvent: false });\n})", "label": 0, "category": "reactive-forms-interop"}
+{"snippet": "effect(() => {\n  this.quantityControl.setValue(this.initialQty(), { emitEvent: false });\n})", "label": 0, "category": "reactive-forms-interop"}
+{"snippet": "effect(() => {\n  if (this.isDisabled()) {\n    this.checkoutForm.disable({ emitEvent: false });\n  } else {\n    this.checkoutForm.enable({ emitEvent: false });\n  }\n})", "label": 0, "category": "reactive-forms-interop"}
+{"snippet": "effect(() => {\n  const ctx = this.sparklineCanvas()?.nativeElement.getContext('2d');\n  if (ctx) drawSparkline(ctx, this.points());\n})", "label": 0, "category": "canvas-side-effect"}
+{"snippet": "effect(() => {\n  navigator.clipboard.writeText(this.shareLink());\n})", "label": 0, "category": "browser-api"}
+{"snippet": "effect(() => {\n  this.router.navigate([], { queryParams: { tab: this.activeTab() }, queryParamsHandling: 'merge' });\n})", "label": 0, "category": "router-side-effect"}
+{"snippet": "effect(() => {\n  this.titleService.setTitle(`${this.projectName()} | Workspace`);\n})", "label": 0, "category": "dom-side-effect"}
+{"snippet": "effect(() => {\n  this.metaService.updateTag({ name: 'description', content: this.seoDescription() });\n})", "label": 0, "category": "dom-side-effect"}
+{"snippet": "effect(() => {\n  performance.mark(`render-step-${this.step()}`);\n})", "label": 0, "category": "telemetry-side-effect"}
+{"snippet": "effect(() => {\n  this.sentry.setTag('org_id', this.orgId());\n})", "label": 0, "category": "telemetry-hard-negative"}
+{"snippet": "effect(() => {\n  this.sentry.setUser({ id: this.user()?.id });\n})", "label": 0, "category": "telemetry-hard-negative"}
+{"snippet": "effect(() => {\n  this.cookieService.set('consent_level', this.consentLevel());\n})", "label": 0, "category": "storage-hard-negative"}
+{"snippet": "effect(() => {\n  this.indexedDb.put('drafts', this.currentDraft());\n})", "label": 0, "category": "storage-side-effect"}
+{"snippet": "effect(() => {\n  this.cdr.markForCheck();\n  this.lastRenderedVersion = this.version();\n})", "label": 0, "category": "cd-side-effect"}
+{"snippet": "effect(() => {\n  this.dialogRef.updateSize(this.isExpanded() ? '90vw' : '500px');\n})", "label": 0, "category": "ui-overlay-side-effect"}
+{"snippet": "effect(() => {\n  this.overlayRef?.updatePosition();\n})", "label": 0, "category": "ui-overlay-side-effect"}
+{"snippet": "effect(() => {\n  this.liveAnnouncer.announce(`Loaded ${this.resultCount()} results`);\n})", "label": 0, "category": "a11y-side-effect"}
+{"snippet": "effect(() => {\n  this.worker.postMessage({ cmd: 'recompute', payload: this.dataset() });\n})", "label": 0, "category": "worker-side-effect"}
+{"snippet": "effect(() => {\n  this.audioEl.nativeElement.muted = this.isMuted();\n})", "label": 0, "category": "dom-side-effect"}
+{"snippet": "effect(() => {\n  this.iframeRef.nativeElement.contentWindow?.postMessage({ theme: this.theme() }, '*');\n})", "label": 0, "category": "external-io"}
+{"snippet": "effect(() => {\n  this.featureFlagsClient.identify({ userId: this.userId(), tier: this.planTier() });\n})", "label": 0, "category": "external-io"}

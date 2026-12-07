@@ -1,0 +1,46 @@
+{"snippet": "effect(() => {\n  this.fullName.set(this.firstName() + ' ' + this.lastName());\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  this.filteredOrders.set(this.orders().filter(o => o.status === this.selectedStatus()));\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  this.totalPrice.set(this.subtotal() + this.tax() - this.discount());\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  this.hasErrors.set(this.validationErrors().length > 0);\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  const count = this.cartItems().reduce((sum, i) => sum + i.qty, 0);\n  this.badgeCount.set(count);\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  this.sortedUsers.set([...this.users()].sort((a, b) => a.name.localeCompare(b.name)));\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  this.canCheckout.set(this.cartItems().length > 0 && this.addressValid());\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  this.summary.update(s => ({ ...s, count: this.items().length }));\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  const opts = this.shippingOptions();\n  this.selectedOption.set(opts[0] ?? null);\n})", "label": 1, "category": "linked-signal-antipattern"}
+{"snippet": "effect(() => {\n  this.selectedCountry();\n  this.selectedCity.set('');\n})", "label": 1, "category": "linked-signal-antipattern"}
+{"snippet": "effect(() => {\n  this.categoryId();\n  this.currentPage.set(1);\n})", "label": 1, "category": "linked-signal-antipattern"}
+{"snippet": "effect(() => {\n  const tabs = this.availableTabs();\n  if (!tabs.includes(this.activeTab())) {\n    this.activeTab.set(tabs[0]);\n  }\n})", "label": 1, "category": "linked-signal-antipattern"}
+{"snippet": "effect(() => {\n  const userId = this.selectedUserId();\n  this.isLoading.set(true);\n  this.http.get<User>(`/api/users/${userId}`).subscribe(user => {\n    this.user.set(user);\n    this.isLoading.set(false);\n  });\n})", "label": 1, "category": "resource-antipattern"}
+{"snippet": "effect(() => {\n  const query = this.searchQuery();\n  this.productsService.search(query).subscribe(res => this.results.set(res));\n})", "label": 1, "category": "resource-antipattern"}
+{"snippet": "effect(() => {\n  const id = this.invoiceId();\n  fetch(`/api/invoices/${id}`).then(r => r.json()).then(data => this.invoice.set(data));\n})", "label": 1, "category": "resource-antipattern"}
+{"snippet": "effect(() => {\n  this.isFormReady = this.email().includes('@') && this.termsAccepted();\n})", "label": 1, "category": "plain-field-mirror"}
+{"snippet": "effect(() => {\n  this.displayLabel = `${this.currency()} ${this.amount().toFixed(2)}`;\n})", "label": 1, "category": "plain-field-mirror"}
+{"snippet": "effect(() => {\n  this.activeCount = this.tasks().filter(t => !t.done).length;\n})", "label": 1, "category": "plain-field-mirror"}
+{"snippet": "effect(() => {\n  const role = this.currentUser()?.role;\n  this.isAdmin.set(role === 'admin');\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  this.formattedDate.set(this.datePipe.transform(this.createdAt(), 'short') ?? '');\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  const ids = this.selectedIds();\n  this.allSelected.set(ids.length === this.rows().length);\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  this.departmentId();\n  this.assigneeId.set(null);\n})", "label": 1, "category": "linked-signal-antipattern"}
+{"snippet": "effect(() => {\n  this.visibleColumns.set(this.columns().filter(c => !c.hidden));\n})", "label": 1, "category": "computed-antipattern"}
+{"snippet": "effect(() => {\n  localStorage.setItem('app-theme', this.theme());\n})", "label": 0, "category": "storage-side-effect"}
+{"snippet": "effect(() => {\n  sessionStorage.setItem('draft-note', this.draftText());\n})", "label": 0, "category": "storage-side-effect"}
+{"snippet": "effect(() => {\n  document.title = `${this.unreadCount()} | Inbox`;\n})", "label": 0, "category": "dom-side-effect"}
+{"snippet": "effect(() => {\n  document.documentElement.setAttribute('data-theme', this.colorMode());\n})", "label": 0, "category": "dom-side-effect"}
+{"snippet": "effect(() => {\n  this.renderer.setStyle(this.panelRef.nativeElement, 'maxHeight', `${this.height()}px`);\n})", "label": 0, "category": "dom-side-effect"}
+{"snippet": "effect(() => {\n  console.debug('Filter state changed:', this.activeFilter());\n})", "label": 0, "category": "logging-side-effect"}
+{"snippet": "effect(() => {\n  this.logger.info('Selected workspace', { id: this.workspaceId() });\n})", "label": 0, "category": "logging-side-effect"}
+{"snippet": "effect(() => {\n  this.analytics.track('search_applied', { query: this.query(), sort: this.sort() });\n})", "label": 0, "category": "analytics-side-effect"}
+{"snippet": "effect(() => {\n  this.chartInstance?.setOption({ series: [{ data: this.revenuePoints() }] });\n})", "label": 0, "category": "third-party-widget"}
+{"snippet": "effect(() => {\n  this.mapWidget?.setCenter(this.coordinates());\n})", "label": 0, "category": "third-party-widget"}
+{"snippet": "effect(() => {\n  this.monacoEditor?.setValue(this.codeContent());\n})", "label": 0, "category": "third-party-widget"}
+{"snippet": "effect(() => {\n  this.responseCache.set(this.cacheKey(), this.latestPayload());\n})", "label": 0, "category": "map-set-hard-negative"}
+{"snippet": "effect(() => {\n  const params = new URLSearchParams();\n  params.set('q', this.searchTerm());\n  window.history.replaceState({}, '', `?${params.toString()}`);\n})", "label": 0, "category": "url-params-hard-negative"}
+{"snippet": "effect(() => {\n  const headers = new Headers();\n  headers.set('Authorization', `Bearer ${this.token()}`);\n  this.sdkClient.configure(headers);\n})", "label": 0, "category": "headers-hard-negative"}
+{"snippet": "effect((onCleanup) => {\n  const id = setInterval(() => this.heartbeatService.ping(this.sessionId()), 5000);\n  onCleanup(() => clearInterval(id));\n})", "label": 0, "category": "cleanup-side-effect"}
+{"snippet": "effect((onCleanup) => {\n  const observer = new ResizeObserver(() => this.repositionPopover());\n  observer.observe(this.hostEl.nativeElement);\n  onCleanup(() => observer.disconnect());\n})", "label": 0, "category": "cleanup-side-effect"}
+{"snippet": "effect(() => {\n  this.wsClient.send(JSON.stringify({ type: 'subscribe', channel: this.channelId() }));\n})", "label": 0, "category": "external-io"}
+{"snippet": "effect(() => {\n  this.store.dispatch(workspaceChanged({ id: this.workspaceId() }));\n})", "label": 0, "category": "external-io"}
+{"snippet": "effect(() => {\n  if (this.errorMessage()) {\n    this.toast.error(this.errorMessage()!);\n  }\n})", "label": 0, "category": "notification-side-effect"}
+{"snippet": "effect(() => {\n  this.profileForm.patchValue(this.initialProfile(), { emitEvent: false });\n})", "label": 0, "category": "reactive-forms-interop"}
+{"snippet": "effect(() => {\n  this.emailControl.setValue(this.defaultEmail(), { emitEvent: false });\n})", "label": 0, "category": "reactive-forms-interop"}
+{"snippet": "effect(() => {\n  const ctx = this.canvasRef.nativeElement.getContext('2d');\n  if (ctx) ctx.fillRect(0, 0, this.barWidth(), 24);\n})", "label": 0, "category": "canvas-side-effect"}
+{"snippet": "effect(() => {\n  this.scrollContainer.nativeElement.scrollTop = this.scrollOffset();\n})", "label": 0, "category": "dom-side-effect"}
