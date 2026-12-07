@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import readline from "node:readline/promises";
-import { BASE_MODEL_CONFIG } from "@semlint/core";
+import { BASE_MODEL_CONFIG } from "@semlintjs/core";
 
 export const GEMMA_TERMS_URL = "https://ai.google.dev/gemma/terms";
 export const GEMMA_PROHIBITED_USE_URL = "https://ai.google.dev/gemma/prohibited_use_policy";

@@ -3,7 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { Readable } from "node:stream";
-import { BASE_MODEL_CONFIG, type RuleMetadata } from "@semlint/core";
+import { BASE_MODEL_CONFIG, type RuleMetadata } from "@semlintjs/core";
 import { ensureGemmaTermsAccepted } from "./terms.js";
 
 export function getDefaultCacheDir(): string {

@@ -1,5 +1,5 @@
 {
-  "name": "@semlint/rxjs",
+  "name": "@semlintjs/rxjs",
   "version": "0.1.0",
   "license": "MIT",
   "publishConfig": {
@@ -35,6 +35,6 @@
     "postpack": "node ../../scripts/copy-legal.mjs --clean"
   },
   "dependencies": {
-    "@semlint/core": "0.1.0"
+    "@semlintjs/core": "0.1.0"
   }
 }

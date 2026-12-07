@@ -11,12 +11,12 @@ After a PR to `staging` is reviewed and merged, a maintainer runs the sandboxed 
 
 ## Rule Folder Contract
 
-Each rule lives inside its scoped rule pack package (`@semlint/<namespace>`):
+Each rule lives inside its scoped rule pack package (`@semlintjs/<namespace>`):
 
 ```text
 packages/<namespace>/src/rules/<rule-name>/
   rule.json          Metadata, promptTemplate, defaultThreshold, temperature, baseModel, adapter
-  extractor.ts       Pure AST extractor (no Node built-ins, no external imports outside @semlint/core)
+  extractor.ts       Pure AST extractor (no Node built-ins, no external imports outside @semlintjs/core)
   extractor.spec.ts  Unit tests covering normalization, edge cases, and source locations
   train.jsonl        30-50 seed examples (capped at 60 per PR; excluded from published npm tarball)
   eval.jsonl         100-150 strictly human-written test cases (excluded from published npm tarball)
@@ -26,7 +26,7 @@ packages/<namespace>/src/rules/<rule-name>/
 ## Extractor Security Guardrails
 
 `extractor.ts` must remain pure and side-effect free:
-- Allowed imports: `@semlint/core` (types/helpers only).
+- Allowed imports: `@semlintjs/core` (types/helpers only).
 - Disallowed: Node built-ins (`fs`, `child_process`, `http`, `net`, `process`, etc.), external packages, dynamic `import()`, `eval`, `new Function`, and `globalThis`.
 
 Run checks locally before opening a PR:

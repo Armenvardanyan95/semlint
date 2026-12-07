@@ -33,7 +33,7 @@ const pack = packMod.default;
 const rule = pack.rules.find((r) => r.metadata.id === ruleId);
 
 if (!rule) {
-  console.error(`Rule "${ruleId}" not found in @semlint/${namespace}`);
+  console.error(`Rule "${ruleId}" not found in @semlintjs/${namespace}`);
   process.exit(1);
 }
 

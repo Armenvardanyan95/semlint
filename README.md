@@ -27,15 +27,15 @@ Snippets are grouped by rule so each LoRA loads once per run with KV-cache prefi
 - **Verified SHA256:** `0ef57d2c838458a1952664260dcba38e5bdda37494f3af732f06e4add24068e3`
 - Override the cached base model location at any time with `--model-path <path>`.
 
-## Packages (`@semlint/*`)
+## Packages (`@semlintjs/*`)
 
 ```text
 packages/
-  core/        @semlint/core    — Shared contracts, rule.json schema validation, Gemma prompt/calibration, AST guardrails
-  cli/         @semlint/cli     — Standalone `semlint` CLI, AST runners, llama-server bridge, caching, formatters
-  ngrx/        @semlint/ngrx    — NgRx rule pack (`src/rules/<rule-name>/`)
-  rxjs/        @semlint/rxjs    — RxJS rule pack (`src/rules/<rule-name>/`)
-  angular/     @semlint/angular — Angular rule pack (`src/rules/<rule-name>/`)
+  core/        @semlintjs/core    — Shared contracts, rule.json schema validation, Gemma prompt/calibration, AST guardrails
+  cli/         @semlintjs/cli     — Standalone `semlint` CLI, AST runners, llama-server bridge, caching, formatters
+  ngrx/        @semlintjs/ngrx    — NgRx rule pack (`src/rules/<rule-name>/`)
+  rxjs/        @semlintjs/rxjs    — RxJS rule pack (`src/rules/<rule-name>/`)
+  angular/     @semlintjs/angular — Angular rule pack (`src/rules/<rule-name>/`)
 scripts/       CI validation & lockstep verification scripts
 training/      Sandboxed LoRA training, calibration, and GGUF evaluation pipeline
 ```

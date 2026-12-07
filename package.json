@@ -9,8 +9,8 @@
     "packages/*"
   ],
   "scripts": {
-    "build": "npm run build --workspace=@semlint/core && npm run build --workspace=@semlint/ngrx --workspace=@semlint/rxjs --workspace=@semlint/angular --workspace=@semlint/cli",
-    "typecheck": "npm run build --workspace=@semlint/core && npm run typecheck --workspaces --if-present",
+    "build": "npm run build --workspace=@semlintjs/core && npm run build --workspace=@semlintjs/ngrx --workspace=@semlintjs/rxjs --workspace=@semlintjs/angular --workspace=@semlintjs/cli",
+    "typecheck": "npm run build --workspace=@semlintjs/core && npm run typecheck --workspaces --if-present",
     "test": "vitest run",
     "test:watch": "vitest",
     "check:rules": "node scripts/check-rules.mjs"

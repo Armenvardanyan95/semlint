@@ -1,10 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import type { BundledRule, RulePack } from "@semlint/core";
+import type { BundledRule, RulePack } from "@semlintjs/core";
 
-const DEFAULT_PACK_NAMES = ["@semlint/ngrx", "@semlint/rxjs", "@semlint/angular"];
-const NON_PACK_SCOPED = new Set(["@semlint/core", "@semlint/cli"]);
+const DEFAULT_PACK_NAMES = ["@semlintjs/ngrx", "@semlintjs/rxjs", "@semlintjs/angular"];
+const NON_PACK_SCOPED = new Set(["@semlintjs/core", "@semlintjs/cli"]);
 
 function discoverPackNamesFromPackageJson(cwd: string): string[] {
   const pkgPath = path.join(cwd, "package.json");
@@ -18,7 +18,7 @@ function discoverPackNamesFromPackageJson(cwd: string): string[] {
       ...Object.keys(pkg.dependencies ?? {}),
       ...Object.keys(pkg.devDependencies ?? {}),
     ];
-    return names.filter((n) => n.startsWith("@semlint/") && !NON_PACK_SCOPED.has(n));
+    return names.filter((n) => n.startsWith("@semlintjs/") && !NON_PACK_SCOPED.has(n));
   } catch {
     return [];
   }
@@ -75,7 +75,7 @@ async function tryImportPack(pkgName: string, cwd: string): Promise<RulePack | n
   const candidates: string[] = [];
   if (fromCwd) candidates.push(pathToFileURL(fromCwd).href);
 
-  // 2. Fall back to native ESM resolution relative to @semlint/cli
+  // 2. Fall back to native ESM resolution relative to @semlintjs/cli
   candidates.push(pkgName);
 
   for (const specifier of candidates) {

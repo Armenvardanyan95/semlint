@@ -3,7 +3,7 @@ import fs from "node:fs";
 import net from "node:net";
 import path from "node:path";
 import { Readable } from "node:stream";
-import { BASE_MODEL_CONFIG, formatGemma3Prompt } from "@semlint/core";
+import { BASE_MODEL_CONFIG, formatGemma3Prompt } from "@semlintjs/core";
 
 export interface LoadedAdapterSpec {
   ruleId: string;

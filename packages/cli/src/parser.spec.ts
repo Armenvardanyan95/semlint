@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { BundledRule } from "@semlint/core";
-import { BASE_MODEL_CONFIG } from "@semlint/core";
+import type { BundledRule } from "@semlintjs/core";
+import { BASE_MODEL_CONFIG } from "@semlintjs/core";
 import { extractSnippetsFromFile, parseSourceFile } from "./parser.js";
 
 function makeDummyRule(id: string, language: "typescript" | "angular-template"): BundledRule {
