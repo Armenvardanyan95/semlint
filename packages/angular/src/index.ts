@@ -5,11 +5,14 @@ import noStatePropagationInEffectMeta from "./rules/no-state-propagation-in-effe
 import { noStatePropagationInEffectExtractor } from "./rules/no-state-propagation-in-effect/extractor.js";
 import noDeferAboveTheFoldMeta from "./rules/no-defer-above-the-fold/rule.json" with { type: "json" };
 import { noDeferAboveTheFoldExtractor } from "./rules/no-defer-above-the-fold/extractor.js";
+import noDataFetchingInPresentationalComponentMeta from "./rules/no-data-fetching-in-presentational-component/rule.json" with { type: "json" };
+import { noDataFetchingInPresentationalComponentExtractor } from "./rules/no-data-fetching-in-presentational-component/extractor.js";
 
 export {
   eventHandlerNamesActionExtractor,
   noStatePropagationInEffectExtractor,
   noDeferAboveTheFoldExtractor,
+  noDataFetchingInPresentationalComponentExtractor,
 };
 
 export const angularRulePack: RulePack = {
@@ -27,6 +30,10 @@ export const angularRulePack: RulePack = {
     {
       metadata: noDeferAboveTheFoldMeta as RuleMetadata,
       extractor: noDeferAboveTheFoldExtractor,
+    },
+    {
+      metadata: noDataFetchingInPresentationalComponentMeta as RuleMetadata,
+      extractor: noDataFetchingInPresentationalComponentExtractor,
     },
   ],
 };
