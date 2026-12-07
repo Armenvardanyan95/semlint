@@ -63,7 +63,7 @@ export async function ensureVerifiedDownload(
     await new Promise<void>((resolve, reject) => {
       nodeStream.on("error", reject);
       writeStream.on("error", reject);
-      writeStream.on("finish", resolve);
+      writeStream.on("close", resolve);
       nodeStream.on("data", (chunk: Buffer) => {
         hash.update(chunk);
       });

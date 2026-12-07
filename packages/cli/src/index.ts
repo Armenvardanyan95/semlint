@@ -11,7 +11,7 @@ export * from "./parser.js";
 export * from "./runner.js";
 export * from "./terms.js";
 
-export const CLI_VERSION = "0.1.0";
+export const CLI_VERSION = "0.1.1";
 
 export function formatHelp(): string {
   return [
