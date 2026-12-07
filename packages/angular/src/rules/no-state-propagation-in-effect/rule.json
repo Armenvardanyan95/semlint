@@ -1,18 +1,18 @@
 {
   "id": "angular/no-state-propagation-in-effect",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "languages": ["typescript"],
   "description": "Flags Angular Signals effect() callbacks used to derive or propagate state instead of using computed(), linkedSignal(), or resource().",
   "message": "Avoid using effect() to propagate or derive state; use computed(), linkedSignal(), or resource() instead, and reserve effect() for non-reactive side effects.",
   "promptTemplate": "Classify whether this Angular Signals effect() callback improperly propagates or derives reactive state (writing derived values, linked resets, or async fetch results into signals or component fields, which should use computed, linkedSignal, or resource). Real non-reactive side effects (localStorage, DOM, third-party widgets/charts/canvas, Map/cache/Headers/URLSearchParams .set, logging, analytics, WebSockets, onCleanup, and Reactive Forms patchValue/setValue) pass. Reply 0 for PASS or 1 for FAIL.",
   "defaultThreshold": 0.85,
-  "temperature": 0.6381,
+  "temperature": 1.0373,
   "baseModel": {
     "id": "google/gemma-3-270m-it",
     "sha256": "0ef57d2c838458a1952664260dcba38e5bdda37494f3af732f06e4add24068e3"
   },
   "adapter": {
-    "url": "https://github.com/Armenvardanyan95/semlint/releases/download/angular-no-state-propagation-in-effect-v0.1.2/angular-no-state-propagation-in-effect.f16.gguf",
-    "sha256": "503d290e8dc56f50ec61ffb21fe7b08e310fbd403078969e707ca793f2ed0d09"
+    "url": "https://github.com/Armenvardanyan95/semlint/releases/download/angular-no-state-propagation-in-effect-v0.2.0/angular-no-state-propagation-in-effect.f16.gguf",
+    "sha256": "391a34cf5034776e3331d8da3923bf93fc362f6d68cd035a26ddbed38c753c3c"
   }
 }
