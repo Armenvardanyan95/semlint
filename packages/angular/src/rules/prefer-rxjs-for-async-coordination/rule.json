@@ -1,0 +1,18 @@
+{
+  "id": "angular/prefer-rxjs-for-async-coordination",
+  "version": "0.1.0",
+  "languages": ["typescript"],
+  "description": "Flags hand-rolled async stream coordination (manual debounce, throttle, switchMap cancellation/race guards, polling, retry/backoff, batching, or promise queues) inside effect(), resource(), or class methods where RxJS or rxResource should be used.",
+  "message": "Avoid hand-rolling async stream coordination (debounce, throttle, manual cancellation/race guards, polling, retry backoff, or queues); use RxJS operators (debounceTime, switchMap, interval, retry, bufferTime) with toObservable/toSignal or rxResource instead.",
+  "promptTemplate": "Classify whether this Angular TypeScript snippet manually hand-rolls async RxJS stream coordination (manual setTimeout debounce before API/save work, Date.now API throttling, manual switchMap via cancelled flags / requestId++ / AbortController / unsubscribe+resubscribe, setInterval API polling, retry/backoff loops, bufferTime batch flushing, or concatMap promise queues) inside effect(), resource(), or a class method. Clean resource({ loader/stream }) using abortSignal or plain WebSocket/EventSource, one-shot UI/focus/tooltip/Copied timers, gesture double-tap Date.now checks, DOM observers/listeners with onCleanup, simple single-request timeouts, and plain non-coordinated effects pass. Reply 0 for PASS or 1 for FAIL.",
+  "defaultThreshold": 0.85,
+  "temperature": 0.6532,
+  "baseModel": {
+    "id": "google/gemma-3-270m-it",
+    "sha256": "0ef57d2c838458a1952664260dcba38e5bdda37494f3af732f06e4add24068e3"
+  },
+  "adapter": {
+    "url": "https://github.com/Armenvardanyan95/semlint/releases/download/angular-prefer-rxjs-for-async-coordination-v0.1.0/angular-prefer-rxjs-for-async-coordination.f16.gguf",
+    "sha256": "feab846b7c046c2521ce6d6b2ba3740433bdf6515c71c00707180fcfdefbeb95"
+  }
+}

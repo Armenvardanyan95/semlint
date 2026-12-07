@@ -7,12 +7,15 @@ import noDeferAboveTheFoldMeta from "./rules/no-defer-above-the-fold/rule.json" 
 import { noDeferAboveTheFoldExtractor } from "./rules/no-defer-above-the-fold/extractor.js";
 import noDataFetchingInPresentationalComponentMeta from "./rules/no-data-fetching-in-presentational-component/rule.json" with { type: "json" };
 import { noDataFetchingInPresentationalComponentExtractor } from "./rules/no-data-fetching-in-presentational-component/extractor.js";
+import preferRxjsForAsyncCoordinationMeta from "./rules/prefer-rxjs-for-async-coordination/rule.json" with { type: "json" };
+import { preferRxjsForAsyncCoordinationExtractor } from "./rules/prefer-rxjs-for-async-coordination/extractor.js";
 
 export {
   eventHandlerNamesActionExtractor,
   noStatePropagationInEffectExtractor,
   noDeferAboveTheFoldExtractor,
   noDataFetchingInPresentationalComponentExtractor,
+  preferRxjsForAsyncCoordinationExtractor,
 };
 
 export const angularRulePack: RulePack = {
@@ -34,6 +37,10 @@ export const angularRulePack: RulePack = {
     {
       metadata: noDataFetchingInPresentationalComponentMeta as RuleMetadata,
       extractor: noDataFetchingInPresentationalComponentExtractor,
+    },
+    {
+      metadata: preferRxjsForAsyncCoordinationMeta as RuleMetadata,
+      extractor: preferRxjsForAsyncCoordinationExtractor,
     },
   ],
 };
