@@ -1,9 +1,18 @@
-import type { RulePack } from "@semlint/core";
+import type { RuleMetadata, RulePack } from "@semlint/core";
+import noDeferAboveTheFoldMeta from "./rules/no-defer-above-the-fold/rule.json" with { type: "json" };
+import { noDeferAboveTheFoldExtractor } from "./rules/no-defer-above-the-fold/extractor.js";
+
+export { noDeferAboveTheFoldExtractor };
 
 export const angularRulePack: RulePack = {
   namespace: "angular",
   version: "0.1.0",
-  rules: [],
+  rules: [
+    {
+      metadata: noDeferAboveTheFoldMeta as RuleMetadata,
+      extractor: noDeferAboveTheFoldExtractor,
+    },
+  ],
 };
 
 export default angularRulePack;

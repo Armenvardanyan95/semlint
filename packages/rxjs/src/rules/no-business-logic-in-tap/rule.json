@@ -1,0 +1,18 @@
+{
+  "id": "rxjs/no-business-logic-in-tap",
+  "version": "0.1.0",
+  "languages": ["typescript"],
+  "description": "Flags RxJS tap() callbacks that perform business logic or domain state mutation instead of passive side effects.",
+  "message": "Avoid placing business logic or domain state mutations inside RxJS tap(); use map/switchMap or an explicit consumer instead.",
+  "promptTemplate": "Classify whether this RxJS tap() callback contains business logic or domain state mutation. Passive logging, metrics, UI flags, navigation, toasts, caching, markForCheck, and store.dispatch pass. Reply 0 for PASS or 1 for FAIL.",
+  "defaultThreshold": 0.85,
+  "temperature": 1.0,
+  "baseModel": {
+    "id": "google/gemma-3-270m-it",
+    "sha256": "0ef57d2c838458a1952664260dcba38e5bdda37494f3af732f06e4add24068e3"
+  },
+  "adapter": {
+    "url": null,
+    "sha256": null
+  }
+}

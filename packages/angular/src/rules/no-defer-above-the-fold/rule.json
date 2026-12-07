@@ -1,0 +1,18 @@
+{
+  "id": "angular/no-defer-above-the-fold",
+  "version": "0.1.0",
+  "languages": ["angular-template"],
+  "description": "Flags Angular @defer blocks that likely wrap above-the-fold LCP elements such as navbars, headers, or hero banners.",
+  "message": "Avoid wrapping likely above-the-fold LCP content in @defer; deferring initial viewport elements degrades Largest Contentful Paint.",
+  "promptTemplate": "Classify whether this Angular @defer block wraps likely above-the-fold LCP UI (such as a navbar, header, hero banner, primary heading, or priority image) instead of secondary or below-the-fold UI (such as modals, drawers, dropdowns, tooltips, comments, charts, or footers). Reply 0 for PASS or 1 for FAIL.",
+  "defaultThreshold": 0.85,
+  "temperature": 1.0,
+  "baseModel": {
+    "id": "google/gemma-3-270m-it",
+    "sha256": "0ef57d2c838458a1952664260dcba38e5bdda37494f3af732f06e4add24068e3"
+  },
+  "adapter": {
+    "url": null,
+    "sha256": null
+  }
+}
