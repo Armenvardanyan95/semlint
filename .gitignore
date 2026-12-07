@@ -18,4 +18,5 @@ training/runs/
 packages/*/LICENSE
 packages/*/NOTICE
 packages/*/GEMMA_TERMS.md
+PRIVATE_BACKLOG.md
 
