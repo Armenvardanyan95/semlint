@@ -8,7 +8,7 @@ export { eventHandlerNamesActionExtractor, noStatePropagationInEffectExtractor }
 
 export const angularRulePack: RulePack = {
   namespace: "angular",
-  version: "0.2.2",
+  version: "0.2.3",
   rules: [
     {
       metadata: eventHandlerNamesActionMeta as RuleMetadata,
