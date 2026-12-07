@@ -95,8 +95,8 @@ All rules default to **warnings** (exit code `0`) unless `--max-warnings` is exc
 | Rule | Package | Version | Blind 120-Case Gate (CPU `Q8_0`) | What It Catches |
 | --- | --- | --- | --- | --- |
 | `angular/no-state-propagation-in-effect` | `@semlintjs/angular` | `0.2.0` | **98.2%** P / **98.2%** R (`F1 0.982`) | `effect()` callbacks deriving state, resetting linked state, or fetching into signals/fields instead of `computed()`, `linkedSignal()`, or `resource()`. |
-| `angular/event-handler-names-action` | `@semlintjs/angular` | `0.1.0` | **100.0%** P / **100.0%** R (`F1 1.000`) | Template event bindings (`(click)`, `(input)`, custom outputs) bound to event-echoing handlers (`onClick`, `handleChange`, `onTitleInput`) instead of action names. |
-| `ngrx/action-as-event` | `@semlintjs/ngrx` | `0.2.1` | **100.0%** P / **98.2%** R (`F1 0.991`) | `createAction` and `createActionGroup` definitions written as imperative commands instead of past-tense events (Good Action Hygiene). |
+| `angular/event-handler-names-action` | `@semlintjs/angular` | `0.2.0` | **100.0%** P / **100.0%** R (`F1 1.000`) | Template event bindings (`(click)`, `(input)`, custom outputs) bound to event-echoing handlers (`onClick`, `handleChange`, `onTitleInput`) instead of action names. |
+| `ngrx/action-as-event` | `@semlintjs/ngrx` | `0.3.0` | **98.2%** P / **100.0%** R (`F1 0.991`) | `createAction` and `createActionGroup` definitions written as imperative commands instead of past-tense events (Good Action Hygiene). |
 
 > **In development on [`staging`](https://github.com/Armenvardanyan95/semlint/tree/staging):** `rxjs/no-business-logic-in-tap` (`@semlintjs/rxjs`) and `angular/no-defer-above-the-fold` (`@semlintjs/angular`).
 
