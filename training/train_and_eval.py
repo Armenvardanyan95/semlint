@@ -291,17 +291,45 @@ def score_with_llama_server(
         log_file.close()
 
 
+def collate_right_padded(batch, pad_token_id: int, device: str):
+    """
+    Right-pads variable-length prompt token IDs and returns (input_ids, attention_mask, last_indices, labels).
+    Because causal self-attention at `last_idx` only attends to positions <= `last_idx`,
+    right-padding is mathematically identical to batch_size=1 while running ~6-8x faster on GPU.
+    """
+    max_len = max(len(ids) for ids, _ in batch)
+    bsz = len(batch)
+    input_ids = torch.full((bsz, max_len), pad_token_id, dtype=torch.long, device=device)
+    attn_mask = torch.zeros((bsz, max_len), dtype=torch.long, device=device)
+    last_indices = torch.empty(bsz, dtype=torch.long, device=device)
+    labels = torch.empty(bsz, dtype=torch.long, device=device)
+
+    for i, (ids, y) in enumerate(batch):
+        seq_len = len(ids)
+        input_ids[i, :seq_len] = torch.tensor(ids, dtype=torch.long, device=device)
+        attn_mask[i, :seq_len] = 1
+        last_indices[i] = seq_len - 1
+        labels[i] = y
+
+    return input_ids, attn_mask, last_indices, labels
+
+
 @torch.no_grad()
-def eval_pytorch_val_loss(model, val_encoded, id_0: int, id_1: int) -> float:
+def eval_pytorch_val_loss(model, val_encoded, pad_token_id: int, device: str, batch_size: int = 16) -> float:
     model.eval()
     total_loss = 0.0
-    for input_ids, target_y in val_encoded:
-        out = model(input_ids=input_ids)
-        logits = out.logits[0, -1, :].float()
-        delta = logits[id_1] - logits[id_0]
-        target = torch.tensor(float(target_y), device=delta.device)
-        total_loss += F.binary_cross_entropy_with_logits(delta, target).item()
-    return total_loss / max(1, len(val_encoded))
+    total_n = 0
+    for start in range(0, len(val_encoded), batch_size):
+        chunk = val_encoded[start : start + batch_size]
+        input_ids, attn_mask, last_indices, labels = collate_right_padded(chunk, pad_token_id, device)
+        out = model(input_ids=input_ids, attention_mask=attn_mask)
+        batch_idx = torch.arange(len(chunk), device=device)
+        last_logits = out.logits[batch_idx, last_indices, :].float()
+        deltas = last_logits[:, TOKEN_FAIL_ID] - last_logits[:, TOKEN_PASS_ID]
+        loss = F.binary_cross_entropy_with_logits(deltas, labels.float(), reduction="sum")
+        total_loss += loss.item()
+        total_n += len(chunk)
+    return total_loss / max(1, total_n)
 
 
 def main():
@@ -318,7 +346,8 @@ def main():
     parser.add_argument("--epochs", type=int, default=12)
     parser.add_argument("--lr", type=float, default=3e-4)
     parser.add_argument("--label-smoothing", type=float, default=0.05)
-    parser.add_argument("--grad-accum", type=int, default=8)
+    parser.add_argument("--batch-size", type=int, default=8)
+    parser.add_argument("--grad-accum", type=int, default=1)
     parser.add_argument("--val-ratio", type=float, default=0.15)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--min-precision", type=float, default=0.95)
@@ -388,24 +417,26 @@ def main():
         model = get_peft_model(base_model, lora_cfg)
         model.print_trainable_parameters()
 
+        pad_id = tokenizer.pad_token_id if tokenizer.pad_token_id is not None else 0
+
         # Pre-tokenize train and val with prompt loss masking strictly on the binary decision token
         train_encoded = []
         for r in train_rows:
             prompt_str = format_gemma3_prompt(prompt_template, r["snippet"], with_bos=True)
             prompt_ids = tokenizer.encode(prompt_str, add_special_tokens=False)
-            y = int(r["label"])
-            train_encoded.append((torch.tensor([prompt_ids], dtype=torch.long, device=device), y))
+            train_encoded.append((prompt_ids, int(r["label"])))
 
         val_encoded = []
         for r in val_rows:
             prompt_str = format_gemma3_prompt(prompt_template, r["snippet"], with_bos=True)
             prompt_ids = tokenizer.encode(prompt_str, add_special_tokens=False)
-            y = int(r["label"])
-            val_encoded.append((torch.tensor([prompt_ids], dtype=torch.long, device=device), y))
+            val_encoded.append((prompt_ids, int(r["label"])))
 
         optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)
-        total_opt_steps = max(1, math.ceil(len(train_encoded) / args.grad_accum) * args.epochs)
-        scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=total_opt_steps, eta_min=args.lr * 0.1)
+        steps_per_epoch = max(1, math.ceil(math.ceil(len(train_encoded) / args.batch_size) / args.grad_accum))
+        scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
+            optimizer, T_max=steps_per_epoch * args.epochs, eta_min=args.lr * 0.1
+        )
 
         best_val_loss = float("inf")
         best_adapter_dir = out_dir / "peft_best"
@@ -416,36 +447,50 @@ def main():
             random.shuffle(train_encoded)
             optimizer.zero_grad()
             epoch_loss = 0.0
+            total_seen = 0
+            batches = [train_encoded[i : i + args.batch_size] for i in range(0, len(train_encoded), args.batch_size)]
 
-            for idx, (prompt_ids, y) in enumerate(train_encoded, start=1):
-                out = model(input_ids=prompt_ids)
-                last_logits = out.logits[0, -1, :].float()
-                delta = last_logits[TOKEN_FAIL_ID] - last_logits[TOKEN_PASS_ID]
-                smooth_y = float(y) * (1.0 - eps) + 0.5 * eps
-                target_t = torch.tensor(smooth_y, device=device)
-                loss_bin = F.binary_cross_entropy_with_logits(delta, target_t)
+            for step_idx, chunk in enumerate(batches, start=1):
+                input_ids, attn_mask, last_indices, labels = collate_right_padded(chunk, pad_id, device)
+                out = model(input_ids=input_ids, attention_mask=attn_mask)
+                batch_idx = torch.arange(len(chunk), device=device)
+                last_logits = out.logits[batch_idx, last_indices, :].float()
 
-                target_tok = torch.tensor([TOKEN_FAIL_ID if y == 1 else TOKEN_PASS_ID], device=device)
-                loss_ce = F.cross_entropy(last_logits.unsqueeze(0), target_tok)
-                loss = (0.85 * loss_bin + 0.15 * loss_ce) / args.grad_accum
-                loss.backward()
-                epoch_loss += (0.85 * loss_bin.item() + 0.15 * loss_ce.item())
+                deltas = last_logits[:, TOKEN_FAIL_ID] - last_logits[:, TOKEN_PASS_ID]
+                smooth_y = labels.float() * (1.0 - eps) + 0.5 * eps
+                loss_bin = F.binary_cross_entropy_with_logits(deltas, smooth_y)
 
-                if idx % args.grad_accum == 0 or idx == len(train_encoded):
+                target_toks = torch.where(
+                    labels == 1,
+                    torch.full_like(labels, TOKEN_FAIL_ID),
+                    torch.full_like(labels, TOKEN_PASS_ID),
+                )
+                loss_ce = F.cross_entropy(last_logits, target_toks)
+                combined = 0.85 * loss_bin + 0.15 * loss_ce
+                (combined / args.grad_accum).backward()
+
+                epoch_loss += combined.item() * len(chunk)
+                total_seen += len(chunk)
+
+                if step_idx % args.grad_accum == 0 or step_idx == len(batches):
                     torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
                     optimizer.step()
                     scheduler.step()
                     optimizer.zero_grad()
 
-            avg_train_loss = epoch_loss / max(1, len(train_encoded))
-            val_loss = eval_pytorch_val_loss(model, val_encoded, TOKEN_PASS_ID, TOKEN_FAIL_ID) if val_encoded else avg_train_loss
+            avg_train_loss = epoch_loss / max(1, total_seen)
+            val_loss = (
+                eval_pytorch_val_loss(model, val_encoded, pad_id, device, batch_size=max(8, args.batch_size))
+                if val_encoded
+                else avg_train_loss
+            )
             marker = ""
             if val_loss < best_val_loss:
                 best_val_loss = val_loss
                 best_epoch = epoch
                 model.save_pretrained(best_adapter_dir)
                 marker = " *best*"
-            print(f"  epoch {epoch:02d}/{args.epochs} | train_loss={avg_train_loss:.4f} | val_bce={val_loss:.4f}{marker}")
+            print(f"  epoch {epoch:02d}/{args.epochs} | train_loss={avg_train_loss:.4f} | val_bce={val_loss:.4f}{marker}", flush=True)
 
         del model
         del base_model

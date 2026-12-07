@@ -8,6 +8,12 @@ Enforces **strict Good Action Hygiene**: every NgRx action must represent a uniq
   - `[Auth API] Login Failed`
   - `[Billing API] Invoice Paid`
   - `[Orders Effect] Order Cancelled`
+  - `[Orders] Order Marked Shipped`
+- Standard NgRx API/effect outcome suffixes (`Success`, `Failure`, `Succeeded`, `Failed`), even with a leading base verb:
+  - `[Products API] Load Products Success`
+  - `[Products API] Load Products Failure`
+  - `[Products API] Create Product Success`
+  - `[Products API] Delete Product Failure`
 - User interactions or lifecycle occurrences phrased as events:
   - `[Users Page] Opened`
   - `[Login Page] Submit Button Clicked`
@@ -18,11 +24,15 @@ Enforces **strict Good Action Hygiene**: every NgRx action must represent a uniq
 - Ambiguous / noun-only or unclear domain terms default to **PASS** (`0`).
 
 ## Label `1` (FAIL — Imperative Command)
-- Imperative verbs instructing the app/store/API to perform work, even when originating from a page/UI:
+- Imperative verbs instructing the app/store/API to perform work, even when originating from a page/UI or ending in a past-participle state:
   - `[Users Page] Load Users`
   - `[Checkout Page] Submit Order`
   - `[Cart] Add Item`
   - `[Auth] Set Current User`
+  - `[Orders] Mark Shipped`
+  - `[Orders] Mark Paid`
+  - `[Tasks] Mark Completed`
+  - `[Flags] Set Enabled`
   - `[Orders] Update Order Status`
   - `[Profile] Fetch Profile`
   - `[Billing] Charge Customer`

@@ -163,6 +163,7 @@ docker run --rm \
   --user "$(id -u):$(id -g)" \
   --tmpfs /tmp:rw,size=2g \
   -e HOME=/tmp \
+  -e PYTHONUNBUFFERED=1 \
   -e HF_HUB_OFFLINE=1 \
   -e TRANSFORMERS_OFFLINE=1 \
   "${DOCKER_MOUNTS[@]}" \

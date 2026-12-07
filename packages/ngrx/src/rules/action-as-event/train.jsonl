@@ -42,3 +42,9 @@
 {"snippet": "[Dashboard] Date Range Selected", "label": 0, "category": "ui-event"}
 {"snippet": "[Dashboard] Refresh Widgets", "label": 1, "category": "command"}
 {"snippet": "[Files Page] Export Finished", "label": 0, "category": "event"}
+{"snippet": "[Invoices API] Load Invoices Success", "label": 0, "category": "api-outcome-suffix"}
+{"snippet": "[Invoices API] Delete Invoice Failure", "label": 0, "category": "api-outcome-suffix"}
+{"snippet": "[Tickets] Mark Resolved", "label": 1, "category": "imperative-past-participle"}
+{"snippet": "[Tickets] Ticket Marked Resolved", "label": 0, "category": "past-participle-event"}
+{"snippet": "[Emails] Mark Read", "label": 1, "category": "imperative-past-participle"}
+{"snippet": "[Feature] Set Deprecated", "label": 1, "category": "imperative-past-participle"}
