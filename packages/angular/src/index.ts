@@ -5,16 +5,19 @@ import noStatePropagationInEffectMeta from "./rules/no-state-propagation-in-effe
 import { noStatePropagationInEffectExtractor } from "./rules/no-state-propagation-in-effect/extractor.js";
 import noDataFetchingInPresentationalComponentMeta from "./rules/no-data-fetching-in-presentational-component/rule.json" with { type: "json" };
 import { noDataFetchingInPresentationalComponentExtractor } from "./rules/no-data-fetching-in-presentational-component/extractor.js";
+import preferRxjsForAsyncCoordinationMeta from "./rules/prefer-rxjs-for-async-coordination/rule.json" with { type: "json" };
+import { preferRxjsForAsyncCoordinationExtractor } from "./rules/prefer-rxjs-for-async-coordination/extractor.js";
 
 export {
   eventHandlerNamesActionExtractor,
   noStatePropagationInEffectExtractor,
   noDataFetchingInPresentationalComponentExtractor,
+  preferRxjsForAsyncCoordinationExtractor,
 };
 
 export const angularRulePack: RulePack = {
   namespace: "angular",
-  version: "0.3.2",
+  version: "0.4.0",
   rules: [
     {
       metadata: eventHandlerNamesActionMeta as RuleMetadata,
@@ -27,6 +30,10 @@ export const angularRulePack: RulePack = {
     {
       metadata: noDataFetchingInPresentationalComponentMeta as RuleMetadata,
       extractor: noDataFetchingInPresentationalComponentExtractor,
+    },
+    {
+      metadata: preferRxjsForAsyncCoordinationMeta as RuleMetadata,
+      extractor: preferRxjsForAsyncCoordinationExtractor,
     },
   ],
 };
