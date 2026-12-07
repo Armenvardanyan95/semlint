@@ -1,0 +1,25 @@
+{
+  "name": "semlint-monorepo",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=@semlint/core && npm run build --workspace=@semlint/ngrx --workspace=@semlint/rxjs --workspace=@semlint/angular --workspace=@semlint/cli",
+    "typecheck": "npm run build --workspace=@semlint/core && npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check:rules": "node scripts/check-rules.mjs"
+  },
+  "devDependencies": {
+    "@angular-eslint/template-parser": "^19.0.0",
+    "@types/node": "^22.10.0",
+    "@typescript-eslint/parser": "^8.20.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}

@@ -1,0 +1,100 @@
+{"snippet": "[Products Page] Category Selected", "label": 0, "category": "ui-event"}
+{"snippet": "[Products Page] Page Entered", "label": 0, "category": "lifecycle-event"}
+{"snippet": "[Products API] Products Loaded Success", "label": 0, "category": "api-event"}
+{"snippet": "[Products API] Products Load Failure", "label": 0, "category": "api-event"}
+{"snippet": "[Catalog Page] Sort Order Changed", "label": 0, "category": "ui-event"}
+{"snippet": "[Catalog Page] Pagination Changed", "label": 0, "category": "ui-event"}
+{"snippet": "[Invoices API] Invoice Paid", "label": 0, "category": "api-event"}
+{"snippet": "[Invoices API] Invoice Overdue", "label": 0, "category": "api-event"}
+{"snippet": "[Invoices Page] Download Clicked", "label": 0, "category": "ui-event"}
+{"snippet": "[Auth Effect] Token Refreshed", "label": 0, "category": "effect-event"}
+{"snippet": "[Auth Guard] Session Expired", "label": 0, "category": "hard-negative"}
+{"snippet": "[Auth Page] Logout Clicked", "label": 0, "category": "ui-event"}
+{"snippet": "[Account Page] Password Changed", "label": 0, "category": "ui-event"}
+{"snippet": "[Account API] Email Verified", "label": 0, "category": "api-event"}
+{"snippet": "[Subscription API] Plan Upgraded", "label": 0, "category": "api-event"}
+{"snippet": "[Subscription Page] Renewal Toggled", "label": 0, "category": "ui-event"}
+{"snippet": "[Projects Page] Project Archived", "label": 0, "category": "event"}
+{"snippet": "[Projects Page] New Project Button Clicked", "label": 0, "category": "ui-event"}
+{"snippet": "[Tasks Board] Card Dragged", "label": 0, "category": "ui-event"}
+{"snippet": "[Tasks Board] Column Reordered", "label": 0, "category": "ui-event"}
+{"snippet": "[Tasks API] Task Assigned", "label": 0, "category": "api-event"}
+{"snippet": "[Comments Panel] Reply Posted", "label": 0, "category": "event"}
+{"snippet": "[Comments Panel] Draft Discarded", "label": 0, "category": "event"}
+{"snippet": "[Chat Socket] User Typing Started", "label": 0, "category": "socket-event"}
+{"snippet": "[Chat Socket] Connection Lost", "label": 0, "category": "hard-negative"}
+{"snippet": "[Chat Socket] Reconnected", "label": 0, "category": "socket-event"}
+{"snippet": "[Map View] Bounds Changed", "label": 0, "category": "ui-event"}
+{"snippet": "[Map View] Marker Clicked", "label": 0, "category": "ui-event"}
+{"snippet": "[Reports API] Csv Generated", "label": 0, "category": "api-event"}
+{"snippet": "[Reports Page] Schedule Updated", "label": 0, "category": "hard-negative", "note": "past tense updated"}
+{"snippet": "[Patients Page] Record Viewed", "label": 0, "category": "ui-event"}
+{"snippet": "[Appointments API] Slot Booked", "label": 0, "category": "api-event"}
+{"snippet": "[Appointments API] Booking Rescheduled", "label": 0, "category": "api-event"}
+{"snippet": "[Shipments API] Parcel Delivered", "label": 0, "category": "api-event"}
+{"snippet": "[Shipments Page] Tracking Number Pasted", "label": 0, "category": "ui-event"}
+{"snippet": "[Warehouse Scanner] Barcode Scanned", "label": 0, "category": "event"}
+{"snippet": "[Media Player] Track Paused", "label": 0, "category": "ui-event"}
+{"snippet": "[Media Player] Volume Muted", "label": 0, "category": "ui-event"}
+{"snippet": "[Media Player] Playback Ended", "label": 0, "category": "event"}
+{"snippet": "[Feature Flags API] Flags Hydrated", "label": 0, "category": "api-event"}
+{"snippet": "[Sidebar] Collapsed", "label": 0, "category": "ui-event"}
+{"snippet": "[Header] Search Input Blurred", "label": 0, "category": "ui-event"}
+{"snippet": "[Form] Validation Failed", "label": 0, "category": "event"}
+{"snippet": "[Form] Step Completed", "label": 0, "category": "event"}
+{"snippet": "[Payments Webhook] Refund Settled", "label": 0, "category": "event"}
+{"snippet": "[Payments Page] Promo Code Applied", "label": 0, "category": "hard-negative"}
+{"snippet": "[Admin Page] Role Revoked", "label": 0, "category": "event"}
+{"snippet": "[Audit Log] Entry Recorded", "label": 0, "category": "event"}
+{"snippet": "[Analytics] Page View Tracked", "label": 0, "category": "event"}
+{"snippet": "[Cache] State Restored", "label": 0, "category": "hard-negative"}
+{"snippet": "[Workspace] Switched", "label": 0, "category": "hard-negative"}
+{"snippet": "[Editor] Content Saved", "label": 0, "category": "hard-negative"}
+{"snippet": "[Editor] Selection Cleared", "label": 0, "category": "hard-negative"}
+{"snippet": "[Notifications] All Marked Read", "label": 0, "category": "hard-negative"}
+{"snippet": "[Telemetry] Heartbeat", "label": 0, "category": "ambiguous-pass", "note": "noun-only defaults to pass"}
+{"snippet": "[Products Page] Load Categories", "label": 1, "category": "page-command"}
+{"snippet": "[Products] Fetch Product Details", "label": 1, "category": "command"}
+{"snippet": "[Catalog] Filter By Price", "label": 1, "category": "command"}
+{"snippet": "[Catalog] Sort Products", "label": 1, "category": "command"}
+{"snippet": "[Invoices] Generate Invoice", "label": 1, "category": "command"}
+{"snippet": "[Invoices] Send Reminder", "label": 1, "category": "command"}
+{"snippet": "[Invoices Page] Download Pdf", "label": 1, "category": "page-command"}
+{"snippet": "[Auth] Refresh Token", "label": 1, "category": "command"}
+{"snippet": "[Auth] Set Access Token", "label": 1, "category": "setter-command"}
+{"snippet": "[Auth] Logout User", "label": 1, "category": "command"}
+{"snippet": "[Account] Change Password", "label": 1, "category": "command"}
+{"snippet": "[Account] Verify Email", "label": 1, "category": "command"}
+{"snippet": "[Subscription] Upgrade Plan", "label": 1, "category": "command"}
+{"snippet": "[Subscription] Cancel Renewal", "label": 1, "category": "command"}
+{"snippet": "[Projects] Archive Project", "label": 1, "category": "command"}
+{"snippet": "[Projects] Delete Project", "label": 1, "category": "command"}
+{"snippet": "[Tasks] Move Card", "label": 1, "category": "command"}
+{"snippet": "[Tasks] Assign Task", "label": 1, "category": "command"}
+{"snippet": "[Tasks] Set Priority", "label": 1, "category": "setter-command"}
+{"snippet": "[Comments] Post Reply", "label": 1, "category": "command"}
+{"snippet": "[Comments] Edit Comment", "label": 1, "category": "command"}
+{"snippet": "[Chat] Send Message", "label": 1, "category": "command"}
+{"snippet": "[Chat] Reconnect Socket", "label": 1, "category": "command"}
+{"snippet": "[Map] Center On Location", "label": 1, "category": "command"}
+{"snippet": "[Reports] Export Csv", "label": 1, "category": "command"}
+{"snippet": "[Reports] Schedule Report", "label": 1, "category": "command"}
+{"snippet": "[Patients] Load Patient Record", "label": 1, "category": "command"}
+{"snippet": "[Appointments] Book Slot", "label": 1, "category": "command"}
+{"snippet": "[Appointments] Reschedule Booking", "label": 1, "category": "command"}
+{"snippet": "[Shipments] Track Parcel", "label": 1, "category": "command"}
+{"snippet": "[Warehouse] Scan Barcode", "label": 1, "category": "command"}
+{"snippet": "[Media Player] Pause Track", "label": 1, "category": "command"}
+{"snippet": "[Media Player] Mute Volume", "label": 1, "category": "command"}
+{"snippet": "[Feature Flags] Load Flags", "label": 1, "category": "command"}
+{"snippet": "[Sidebar] Toggle Sidebar", "label": 1, "category": "command"}
+{"snippet": "[Sidebar] Collapse Menu", "label": 1, "category": "command"}
+{"snippet": "[Form] Validate Fields", "label": 1, "category": "command"}
+{"snippet": "[Form] Reset Form", "label": 1, "category": "command"}
+{"snippet": "[Payments] Issue Refund", "label": 1, "category": "command"}
+{"snippet": "[Payments] Apply Promo Code", "label": 1, "category": "command"}
+{"snippet": "[Admin] Revoke Role", "label": 1, "category": "command"}
+{"snippet": "[Admin] Grant Permission", "label": 1, "category": "command"}
+{"snippet": "[Cache] Invalidate Entries", "label": 1, "category": "command"}
+{"snippet": "[Workspace] Switch Workspace", "label": 1, "category": "command"}
+{"snippet": "[Editor] Save Document", "label": 1, "category": "command"}

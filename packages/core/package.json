@@ -1,0 +1,40 @@
+{
+  "name": "@semlint/core",
+  "version": "0.1.0",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Armenvardanyan95/semlint.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/Armenvardanyan95/semlint#readme",
+  "type": "module",
+  "description": "Core types, rule.json schema validation, Gemma 3 prompt/calibration helpers, and AST guardrails for SemLint",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE",
+    "GEMMA_TERMS.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepack": "node ../../scripts/copy-legal.mjs",
+    "postpack": "node ../../scripts/copy-legal.mjs --clean"
+  },
+  "dependencies": {
+    "@typescript-eslint/parser": "^8.20.0"
+  }
+}

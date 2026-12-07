@@ -1,0 +1,44 @@
+{"snippet": "[Users Page] Opened", "label": 0, "category": "lifecycle-event"}
+{"snippet": "[Users Page] Load Users", "label": 1, "category": "page-command"}
+{"snippet": "[Users API] Users Loaded Success", "label": 0, "category": "api-event"}
+{"snippet": "[Users API] Users Load Failed", "label": 0, "category": "api-event"}
+{"snippet": "[Users] Fetch Users", "label": 1, "category": "command"}
+{"snippet": "[Users] Set Selected User", "label": 1, "category": "setter-command"}
+{"snippet": "[Login Page] Submit Button Clicked", "label": 0, "category": "ui-event"}
+{"snippet": "[Login Page] Submit Credentials", "label": 1, "category": "page-command"}
+{"snippet": "[Auth API] Login Succeeded", "label": 0, "category": "api-event"}
+{"snippet": "[Auth API] Login Failed", "label": 0, "category": "api-event"}
+{"snippet": "[Auth] Authenticate User", "label": 1, "category": "command"}
+{"snippet": "[Auth] Clear Session", "label": 1, "category": "command"}
+{"snippet": "[Cart Page] Item Quantity Increased", "label": 0, "category": "ui-event"}
+{"snippet": "[Cart Page] Checkout Button Clicked", "label": 0, "category": "ui-event"}
+{"snippet": "[Cart] Add Item", "label": 1, "category": "command"}
+{"snippet": "[Cart] Remove Item", "label": 1, "category": "command"}
+{"snippet": "[Cart] Update Quantity", "label": 1, "category": "command"}
+{"snippet": "[Orders Page] Filter Changed", "label": 0, "category": "ui-event"}
+{"snippet": "[Orders API] Order Cancelled", "label": 0, "category": "api-event"}
+{"snippet": "[Orders] Cancel Order", "label": 1, "category": "command"}
+{"snippet": "[Orders] Create Order", "label": 1, "category": "command"}
+{"snippet": "[Checkout Page] Shipping Address Selected", "label": 0, "category": "ui-event"}
+{"snippet": "[Checkout Page] Place Order", "label": 1, "category": "page-command"}
+{"snippet": "[Billing API] Payment Processed", "label": 0, "category": "api-event"}
+{"snippet": "[Billing] Charge Card", "label": 1, "category": "command"}
+{"snippet": "[Profile Page] Avatar Uploaded", "label": 0, "category": "ui-event"}
+{"snippet": "[Profile] Save Profile", "label": 1, "category": "command"}
+{"snippet": "[Search Bar] Query Entered", "label": 0, "category": "ui-event"}
+{"snippet": "[Search] Execute Search", "label": 1, "category": "command"}
+{"snippet": "[Settings Page] Theme Toggled", "label": 0, "category": "ui-event"}
+{"snippet": "[Settings] Reset Defaults", "label": 1, "category": "command"}
+{"snippet": "[Notifications Socket] Message Received", "label": 0, "category": "socket-event"}
+{"snippet": "[Notifications] Dismiss Alert", "label": 1, "category": "command"}
+{"snippet": "[Modal] Dialog Closed", "label": 0, "category": "ui-event"}
+{"snippet": "[Modal] Open Confirmation", "label": 1, "category": "command"}
+{"snippet": "[Router] Navigation Completed", "label": 0, "category": "lifecycle-event"}
+{"snippet": "[Router] Navigate To Dashboard", "label": 1, "category": "command"}
+{"snippet": "[App] Initialized", "label": 0, "category": "lifecycle-event"}
+{"snippet": "[App] Bootstrap Config", "label": 1, "category": "command"}
+{"snippet": "[Inventory API] Stock Synchronized", "label": 0, "category": "api-event"}
+{"snippet": "[Inventory] Sync Stock", "label": 1, "category": "command"}
+{"snippet": "[Dashboard] Date Range Selected", "label": 0, "category": "ui-event"}
+{"snippet": "[Dashboard] Refresh Widgets", "label": 1, "category": "command"}
+{"snippet": "[Files Page] Export Finished", "label": 0, "category": "event"}

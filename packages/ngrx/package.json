@@ -1,0 +1,40 @@
+{
+  "name": "@semlint/ngrx",
+  "version": "0.1.0",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Armenvardanyan95/semlint.git",
+    "directory": "packages/ngrx"
+  },
+  "homepage": "https://github.com/Armenvardanyan95/semlint#readme",
+  "type": "module",
+  "description": "SemLint semantic rules for NgRx",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE",
+    "GEMMA_TERMS.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepack": "node ../../scripts/copy-legal.mjs",
+    "postpack": "node ../../scripts/copy-legal.mjs --clean"
+  },
+  "dependencies": {
+    "@semlint/core": "0.1.0"
+  }
+}
