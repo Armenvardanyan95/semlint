@@ -105,21 +105,38 @@ async function downloadLlamaServer(
   await new Promise<void>((resolve, reject) => {
     nodeStream.on("error", reject);
     writeStream.on("error", reject);
-    writeStream.on("finish", resolve);
+    writeStream.on("close", resolve);
     nodeStream.pipe(writeStream);
   });
 
   if (assetName.endsWith(".tar.gz")) {
-    execFileSync("tar", ["-xzf", archivePath, "-C", binRoot], { stdio: "ignore" });
+    execFileSync("tar", ["-xzf", archivePath, "-C", binRoot], { stdio: "pipe" });
   } else if (assetName.endsWith(".zip")) {
     if (process.platform === "win32") {
-      execFileSync(
-        "powershell",
-        ["-NoProfile", "-Command", `Expand-Archive -Force '${archivePath}' '${binRoot}'`],
-        { stdio: "ignore" },
-      );
+      try {
+        // Windows 10 1803+ / Windows 11 includes bsdtar which extracts .zip natively and reliably
+        execFileSync("tar", ["-xf", archivePath, "-C", binRoot], { stdio: "pipe" });
+      } catch {
+        execFileSync(
+          "powershell",
+          [
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$ErrorActionPreference='Stop'; Expand-Archive -LiteralPath $env:SEMLINT_ZIP -DestinationPath $env:SEMLINT_DEST -Force",
+          ],
+          {
+            stdio: "pipe",
+            env: {
+              ...process.env,
+              SEMLINT_ZIP: archivePath,
+              SEMLINT_DEST: binRoot,
+            },
+          },
+        );
+      }
     } else {
-      execFileSync("unzip", ["-oq", archivePath, "-d", binRoot], { stdio: "ignore" });
+      execFileSync("unzip", ["-oq", archivePath, "-d", binRoot], { stdio: "pipe" });
     }
   }
   fs.rmSync(archivePath, { force: true });
@@ -302,10 +319,12 @@ export class LlamaServerEngine implements InferenceEngine {
 
     this.stderrBuf = "";
     const binDir = path.dirname(this.binaryPath);
+    const pathSep = process.platform === "win32" ? ";" : ":";
     this.proc = spawn(this.binaryPath, args, {
       stdio: ["ignore", "pipe", "pipe"],
       env: {
         ...process.env,
+        PATH: `${binDir}${process.env.PATH ? `${pathSep}${process.env.PATH}` : ""}`,
         LD_LIBRARY_PATH: `${binDir}${process.env.LD_LIBRARY_PATH ? `:${process.env.LD_LIBRARY_PATH}` : ""}`,
         DYLD_LIBRARY_PATH: `${binDir}${process.env.DYLD_LIBRARY_PATH ? `:${process.env.DYLD_LIBRARY_PATH}` : ""}`,
       },

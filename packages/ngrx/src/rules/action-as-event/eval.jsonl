@@ -98,3 +98,23 @@
 {"snippet": "[Cache] Invalidate Entries", "label": 1, "category": "command"}
 {"snippet": "[Workspace] Switch Workspace", "label": 1, "category": "command"}
 {"snippet": "[Editor] Save Document", "label": 1, "category": "command"}
+{"snippet": "[Products API] Load Products Success", "label": 0, "category": "api-outcome-suffix"}
+{"snippet": "[Products API] Load Products Failure", "label": 0, "category": "api-outcome-suffix"}
+{"snippet": "[Products API] Create Product Success", "label": 0, "category": "api-outcome-suffix"}
+{"snippet": "[Products API] Update Product Success", "label": 0, "category": "api-outcome-suffix"}
+{"snippet": "[Products API] Delete Product Failure", "label": 0, "category": "api-outcome-suffix"}
+{"snippet": "[Products API] Restock Product Success", "label": 0, "category": "api-outcome-suffix"}
+{"snippet": "[Billing API] Charge Card Failure", "label": 0, "category": "api-outcome-suffix"}
+{"snippet": "[Orders API] Cancel Order Success", "label": 0, "category": "api-outcome-suffix"}
+{"snippet": "[Auth API] Refresh Token Failure", "label": 0, "category": "api-outcome-suffix"}
+{"snippet": "[Users API] Update Profile Success", "label": 0, "category": "api-outcome-suffix"}
+{"snippet": "[Orders] Mark Shipped", "label": 1, "category": "imperative-past-participle"}
+{"snippet": "[Orders] Mark Delivered", "label": 1, "category": "imperative-past-participle"}
+{"snippet": "[Orders] Mark Paid", "label": 1, "category": "imperative-past-participle"}
+{"snippet": "[Tasks] Mark Completed", "label": 1, "category": "imperative-past-participle"}
+{"snippet": "[Messages] Mark Unread", "label": 1, "category": "imperative-past-participle"}
+{"snippet": "[Users] Set Verified", "label": 1, "category": "imperative-past-participle"}
+{"snippet": "[Items] Set Archived", "label": 1, "category": "imperative-past-participle"}
+{"snippet": "[Accounts] Flag Suspended", "label": 1, "category": "imperative-past-participle"}
+{"snippet": "[Flags] Set Enabled", "label": 1, "category": "imperative-past-participle"}
+{"snippet": "[Flags] Set Disabled", "label": 1, "category": "imperative-past-participle"}
