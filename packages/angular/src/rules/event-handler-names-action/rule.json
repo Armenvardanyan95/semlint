@@ -1,18 +1,18 @@
 {
   "id": "angular/event-handler-names-action",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "languages": ["angular-template"],
   "description": "Flags Angular template event handlers named after the triggering DOM/UI event instead of what the handler does (Angular Style Guide).",
   "message": "Name event handlers for what they do rather than for the triggering event (e.g. saveProfile() instead of handleButtonClick()).",
   "promptTemplate": "Classify whether this Angular template event handler is named after the triggering DOM or UI event instead of the action it performs. Handlers named after what they do (like saveProfile, onSave, filterProducts, validateEmail, or trackClickMetric) pass. Handlers named purely after the triggering event (like onClick, handleButtonClick, onSelectChange, handleInputBlur, onEnterPressed, or onFormSubmit) fail. Reply 0 for PASS or 1 for FAIL.",
   "defaultThreshold": 0.85,
-  "temperature": 0.9035,
+  "temperature": 0.8823,
   "baseModel": {
     "id": "google/gemma-3-270m-it",
     "sha256": "0ef57d2c838458a1952664260dcba38e5bdda37494f3af732f06e4add24068e3"
   },
   "adapter": {
-    "url": "https://github.com/Armenvardanyan95/semlint/releases/download/angular-event-handler-names-action-v0.1.0/angular-event-handler-names-action.f16.gguf",
-    "sha256": "d6b3203eeb6c05e2e30f9b120accdc76a3e14d842418bb7006233275555bd4db"
+    "url": "https://github.com/Armenvardanyan95/semlint/releases/download/angular-event-handler-names-action-v0.2.0/angular-event-handler-names-action.f16.gguf",
+    "sha256": "05f1c78932bd53927f4ce09f7fdb9a3ca01588459347a47c12d8e97675619b0a"
   }
 }
