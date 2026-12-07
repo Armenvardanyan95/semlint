@@ -3,12 +3,18 @@ import eventHandlerNamesActionMeta from "./rules/event-handler-names-action/rule
 import { eventHandlerNamesActionExtractor } from "./rules/event-handler-names-action/extractor.js";
 import noStatePropagationInEffectMeta from "./rules/no-state-propagation-in-effect/rule.json" with { type: "json" };
 import { noStatePropagationInEffectExtractor } from "./rules/no-state-propagation-in-effect/extractor.js";
+import noDataFetchingInPresentationalComponentMeta from "./rules/no-data-fetching-in-presentational-component/rule.json" with { type: "json" };
+import { noDataFetchingInPresentationalComponentExtractor } from "./rules/no-data-fetching-in-presentational-component/extractor.js";
 
-export { eventHandlerNamesActionExtractor, noStatePropagationInEffectExtractor };
+export {
+  eventHandlerNamesActionExtractor,
+  noStatePropagationInEffectExtractor,
+  noDataFetchingInPresentationalComponentExtractor,
+};
 
 export const angularRulePack: RulePack = {
   namespace: "angular",
-  version: "0.2.4",
+  version: "0.3.0",
   rules: [
     {
       metadata: eventHandlerNamesActionMeta as RuleMetadata,
@@ -17,6 +23,10 @@ export const angularRulePack: RulePack = {
     {
       metadata: noStatePropagationInEffectMeta as RuleMetadata,
       extractor: noStatePropagationInEffectExtractor,
+    },
+    {
+      metadata: noDataFetchingInPresentationalComponentMeta as RuleMetadata,
+      extractor: noDataFetchingInPresentationalComponentExtractor,
     },
   ],
 };
