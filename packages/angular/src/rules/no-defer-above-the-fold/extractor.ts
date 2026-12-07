@@ -1,4 +1,4 @@
-import type { ExtractedSnippet, ExtractorInput, RuleExtractor, SourceRange } from "@semlint/core";
+import type { ExtractedSnippet, ExtractorInput, RuleExtractor, SourceRange } from "@semlintjs/core";
 
 const RULE_ID = "angular/no-defer-above-the-fold";
 const MAX_ELEMENTS = 12;

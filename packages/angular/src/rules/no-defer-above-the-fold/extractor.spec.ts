@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { parseForESLint as parseTemplate } from "@angular-eslint/template-parser";
-import { checkExtractorSource } from "@semlint/core";
-import { extractSnippetsFromFile } from "@semlint/cli";
+import { checkExtractorSource } from "@semlintjs/core";
+import { extractSnippetsFromFile } from "@semlintjs/cli";
 import { describe, expect, it } from "vitest";
 import angularRulePack from "../../index.js";
 import { noDeferAboveTheFoldExtractor } from "./extractor.js";

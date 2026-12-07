@@ -1,4 +1,4 @@
-import type { ExtractedSnippet, ExtractorInput, RuleExtractor, SourceRange } from "@semlint/core";
+import type { ExtractedSnippet, ExtractorInput, RuleExtractor, SourceRange } from "@semlintjs/core";
 
 const RULE_ID = "rxjs/no-business-logic-in-tap";
 const MAX_SNIPPET_CHARS = 800;

@@ -1,4 +1,4 @@
-import type { RuleMetadata, RulePack } from "@semlint/core";
+import type { RuleMetadata, RulePack } from "@semlintjs/core";
 import noBusinessLogicInTapMeta from "./rules/no-business-logic-in-tap/rule.json" with { type: "json" };
 import { noBusinessLogicInTapExtractor } from "./rules/no-business-logic-in-tap/extractor.js";
 

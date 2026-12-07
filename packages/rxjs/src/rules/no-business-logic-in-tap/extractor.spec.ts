@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { parse } from "@typescript-eslint/parser";
-import { checkExtractorSource } from "@semlint/core";
+import { checkExtractorSource } from "@semlintjs/core";
 import { describe, expect, it } from "vitest";
 import { noBusinessLogicInTapExtractor } from "./extractor.js";
 

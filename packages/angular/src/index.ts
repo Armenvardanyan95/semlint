@@ -1,4 +1,4 @@
-import type { RuleMetadata, RulePack } from "@semlint/core";
+import type { RuleMetadata, RulePack } from "@semlintjs/core";
 import noDeferAboveTheFoldMeta from "./rules/no-defer-above-the-fold/rule.json" with { type: "json" };
 import { noDeferAboveTheFoldExtractor } from "./rules/no-defer-above-the-fold/extractor.js";
 
