@@ -20,7 +20,7 @@ export {
 
 export const angularRulePack: RulePack = {
   namespace: "angular",
-  version: "0.3.2",
+  version: "0.4.0",
   rules: [
     {
       metadata: eventHandlerNamesActionMeta as RuleMetadata,
