@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import path from "node:path";
-import type { SourceRange } from "@semlint/core";
+import type { SourceRange } from "@semlintjs/core";
 
 export interface LineHunk {
   startLine: number;

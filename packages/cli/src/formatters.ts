@@ -1,5 +1,5 @@
 import path from "node:path";
-import type { RuleMetadata, SourceRange } from "@semlint/core";
+import type { RuleMetadata, SourceRange } from "@semlintjs/core";
 
 export type OutputFormat = "stylish" | "json" | "sarif";
 

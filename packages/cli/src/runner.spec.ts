@@ -3,9 +3,9 @@ import os from "node:os";
 import path from "node:path";
 import { PassThrough } from "node:stream";
 import { describe, expect, it } from "vitest";
-import type { BundledRule } from "@semlint/core";
-import { BASE_MODEL_CONFIG } from "@semlint/core";
-import ngrxRulePack from "@semlint/ngrx";
+import type { BundledRule } from "@semlintjs/core";
+import { BASE_MODEL_CONFIG } from "@semlintjs/core";
+import ngrxRulePack from "@semlintjs/ngrx";
 import {
   ensureGemmaTermsAccepted,
   hasAcceptedGemmaTerms,

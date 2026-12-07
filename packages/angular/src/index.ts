@@ -1,4 +1,4 @@
-import type { RulePack } from "@semlint/core";
+import type { RulePack } from "@semlintjs/core";
 
 export const angularRulePack: RulePack = {
   namespace: "angular",

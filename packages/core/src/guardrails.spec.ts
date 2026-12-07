@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { checkExtractorSource } from "./guardrails.js";
 
 describe("checkExtractorSource", () => {
-  it("passes a clean extractor importing only @semlint/core", () => {
+  it("passes a clean extractor importing only @semlintjs/core", () => {
     const src = `
-      import type { RuleExtractor } from "@semlint/core";
+      import type { RuleExtractor } from "@semlintjs/core";
       export const extractor: RuleExtractor = {
         id: "ngrx/action-as-event",
         languages: ["typescript"],

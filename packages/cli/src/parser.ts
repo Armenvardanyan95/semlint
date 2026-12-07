@@ -1,6 +1,6 @@
 import { parseForESLint as parseAngularTemplate } from "@angular-eslint/template-parser";
 import { parseForESLint as parseTypeScript } from "@typescript-eslint/parser";
-import type { BundledRule, ExtractedSnippet, RuleLanguage, SourceRange } from "@semlint/core";
+import type { BundledRule, ExtractedSnippet, RuleLanguage, SourceRange } from "@semlintjs/core";
 import { buildIgnoreMap, isIgnoredAtLine, type AstComment, type IgnoreRuleMap } from "./ignores.js";
 
 export interface ParsedUnit {

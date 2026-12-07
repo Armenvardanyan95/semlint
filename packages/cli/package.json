@@ -1,5 +1,5 @@
 {
-  "name": "@semlint/cli",
+  "name": "@semlintjs/cli",
   "version": "0.1.0",
   "license": "MIT",
   "publishConfig": {
@@ -39,7 +39,7 @@
   },
   "dependencies": {
     "@angular-eslint/template-parser": "^19.0.0",
-    "@semlint/core": "0.1.0",
+    "@semlintjs/core": "0.1.0",
     "@typescript-eslint/parser": "^8.20.0"
   }
 }

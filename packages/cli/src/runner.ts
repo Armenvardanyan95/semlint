@@ -5,7 +5,7 @@ import {
   computeCalibratedFailProb,
   type BundledRule,
   type ExtractedSnippet,
-} from "@semlint/core";
+} from "@semlintjs/core";
 import {
   getDefaultCacheDir,
   resolveBaseModel,
@@ -70,7 +70,7 @@ export async function runLint(options: LintRunOptions): Promise<LintRunResult> {
 
   if (rules.length === 0) {
     throw new Error(
-      "No SemLint rules loaded. Install a rule pack such as @semlint/ngrx, @semlint/rxjs, or @semlint/angular.",
+      "No SemLint rules loaded. Install a rule pack such as @semlintjs/ngrx, @semlintjs/rxjs, or @semlintjs/angular.",
     );
   }
 

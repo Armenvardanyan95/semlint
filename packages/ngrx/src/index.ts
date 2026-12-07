@@ -1,4 +1,4 @@
-import type { RuleMetadata, RulePack } from "@semlint/core";
+import type { RuleMetadata, RulePack } from "@semlintjs/core";
 import actionAsEventMeta from "./rules/action-as-event/rule.json" with { type: "json" };
 import { actionAsEventExtractor } from "./rules/action-as-event/extractor.js";
 

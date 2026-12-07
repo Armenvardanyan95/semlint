@@ -1,6 +1,6 @@
 import { parse } from "@typescript-eslint/parser";
 
-const ALLOWED_EXTERNAL_IMPORTS = new Set(["@semlint/core"]);
+const ALLOWED_EXTERNAL_IMPORTS = new Set(["@semlintjs/core"]);
 
 const FORBIDDEN_GLOBALS = new Set([
   "process",
@@ -33,7 +33,7 @@ function getLoc(node: Record<string, unknown>): { line: number; column: number }
 
 /**
  * Static AST guardrail for contributor `extractor.ts` files.
- * Enforces purity hygiene: only `@semlint/core` (or same-folder `./` helpers) may be imported,
+ * Enforces purity hygiene: only `@semlintjs/core` (or same-folder `./` helpers) may be imported,
  * and bans Node built-ins, dynamic `import()`, `eval`, `Function`, `require`, `process`, and `globalThis`.
  */
 export function checkExtractorSource(source: string, filePath = "extractor.ts"): GuardrailViolation[] {
@@ -71,7 +71,7 @@ export function checkExtractorSource(source: string, filePath = "extractor.ts"):
           violations.push({
             line,
             column,
-            message: `Disallowed import "${spec}". Extractors may only import from "@semlint/core" or same-folder "./" modules.`,
+            message: `Disallowed import "${spec}". Extractors may only import from "@semlintjs/core" or same-folder "./" modules.`,
           });
         }
       }
