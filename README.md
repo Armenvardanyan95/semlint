@@ -76,7 +76,7 @@ Block directives (`semlint-disable` / `semlint-enable`) and `semlint-disable-lin
 
 ## Documentation
 
-**Docs Website:** **[armenvardanyan95.github.io/semlint](https://armenvardanyan95.github.io/semlint/)**
+**Docs Website:** **[armenvardanyan.dev/semlint](https://armenvardanyan.dev/semlint/)**
 
 - **[Getting Started & CLI Reference](./docs/getting-started.md)** — Installation, CLI flags, CI workflows, environment variables, and inline suppressions.
 - **[Architecture & Overall Approach](./docs/architecture.md)** — How the AST + single-pass LoRA pipeline, temperature calibration, caching, training gate, and offline security model work.
