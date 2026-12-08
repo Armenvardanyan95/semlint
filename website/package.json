@@ -1,0 +1,13 @@
+{
+  "name": "semlint-docs-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "BASE_PATH=/ node build.mjs && npx --yes serve dist -l 4321"
+  },
+  "dependencies": {
+    "highlight.js": "^11.11.1",
+    "marked": "^15.0.7"
+  }
+}
