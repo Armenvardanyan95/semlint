@@ -18,6 +18,10 @@ const BASE_PATH = rawBase.endsWith("/") ? rawBase : `${rawBase}/`;
 const cliPkg = JSON.parse(fs.readFileSync(path.join(repoRoot, "packages/cli/package.json"), "utf8"));
 const CLI_VERSION = cliPkg.version ?? "0.1.1";
 
+function loadRuleMeta(relPath) {
+  return JSON.parse(fs.readFileSync(path.join(repoRoot, relPath), "utf8"));
+}
+
 const GUIDE_SECTIONS = [
   {
     title: "Getting started",
@@ -124,6 +128,13 @@ function slugify(text) {
     .replace(/^-+|-+$/g, "");
 }
 
+function highlightCode(code, lang) {
+  if (lang && hljs.getLanguage(lang)) {
+    return hljs.highlight(code, { language: lang }).value;
+  }
+  return escapeHtml(code);
+}
+
 function preprocessMath(markdown) {
   const formatTex = (tex) =>
     tex
@@ -205,12 +216,7 @@ function renderMarkdown(markdown, currentAbsSource) {
 
     code({ text, lang }) {
       const language = (lang || "").trim().toLowerCase();
-      let highlighted;
-      if (language && hljs.getLanguage(language)) {
-        highlighted = hljs.highlight(text, { language }).value;
-      } else {
-        highlighted = escapeHtml(text);
-      }
+      const highlighted = highlightCode(text, language);
       const displayLang = language || "text";
       return `
         <div class="code-block">
@@ -369,7 +375,7 @@ function renderSidebar(activeRoute) {
 function renderSiteFooter() {
   return `
     <footer class="site-footer">
-      <div>MIT License. Base model and adapters are subject to the <a href="${GITHUB_BLOB_MAIN}/GEMMA_TERMS.md" target="_blank" rel="noopener noreferrer">Gemma Terms of Use</a>.</div>
+      <div>MIT License. Base model and LoRA adapters are subject to the <a href="${GITHUB_BLOB_MAIN}/GEMMA_TERMS.md" target="_blank" rel="noopener noreferrer">Gemma Terms of Use</a>.</div>
       <div class="site-footer-links">
         <a href="${BASE_PATH}guide/getting-started/">Installation</a>
         <a href="${BASE_PATH}guide/rules/">Rules</a>
@@ -394,7 +400,7 @@ function renderShell({ title, description, activeRoute, bodyHtml }) {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <script>
@@ -433,33 +439,118 @@ function renderShell({ title, description, activeRoute, bodyHtml }) {
 `;
 }
 
+function buildWorkbenchRules() {
+  const mEffect = loadRuleMeta("packages/angular/src/rules/no-state-propagation-in-effect/rule.json");
+  const mHandler = loadRuleMeta("packages/angular/src/rules/event-handler-names-action/rule.json");
+  const mPresentational = loadRuleMeta("packages/angular/src/rules/no-data-fetching-in-presentational-component/rule.json");
+  const mRxjs = loadRuleMeta("packages/angular/src/rules/prefer-rxjs-for-async-coordination/rule.json");
+  const mNgrx = loadRuleMeta("packages/ngrx/src/rules/action-as-event/rule.json");
+
+  const specs = [
+    {
+      shortLabel: "effect state",
+      id: mEffect.id,
+      temperature: mEffect.temperature,
+      message: mEffect.message,
+      file: "src/app/cart/cart-summary.component.ts",
+      line: 24,
+      href: `${BASE_PATH}guide/rules/angular/no-state-propagation-in-effect/`,
+      lang: "typescript",
+      failDelta: 3.12,
+      passDelta: -3.45,
+      failSource: `effect(() => {\n  this.totalPrice.set(this.subtotal() + this.tax());\n});`,
+      passSource: `effect(() => {\n  this.responseCache.set(this.requestKey(), this.payload());\n});`,
+      failSnippet: `effect(() => {\n  this.totalPrice.set(this.subtotal() + this.tax());\n})`,
+      passSnippet: `effect(() => {\n  this.responseCache.set(this.requestKey(), this.payload());\n})`,
+    },
+    {
+      shortLabel: "event handlers",
+      id: mHandler.id,
+      temperature: mHandler.temperature,
+      message: mHandler.message,
+      file: "src/app/checkout/checkout-bar.component.html",
+      line: 12,
+      href: `${BASE_PATH}guide/rules/angular/event-handler-names-action/`,
+      lang: "xml",
+      failDelta: 2.84,
+      passDelta: -3.18,
+      failSource: `<button (click)="handleButtonClick()">\n  Save order\n</button>`,
+      passSource: `<button (click)="trackClickConversion()">\n  Save order\n</button>`,
+      failSnippet: `(click) -> handleButtonClick`,
+      passSnippet: `(click) -> trackClickConversion`,
+    },
+    {
+      shortLabel: "presentational DI",
+      id: mPresentational.id,
+      temperature: mPresentational.temperature,
+      message: mPresentational.message,
+      file: "src/app/shared/ui/price-badge.component.ts",
+      line: 8,
+      href: `${BASE_PATH}guide/rules/angular/no-data-fetching-in-presentational-component/`,
+      lang: "typescript",
+      failDelta: 2.68,
+      passDelta: -2.92,
+      failSource: `@Component({ selector: 'ui-price-badge', template: '...' })\nexport class PriceBadgeComponent {\n  productId = input.required<string>();\n  private api = inject(PricingApiService);\n}`,
+      passSource: `@Component({ selector: 'ui-price-badge', template: '...' })\nexport class PriceBadgeComponent {\n  amount = input.required<number>();\n  private translate = inject(TranslateService);\n}`,
+      failSnippet: `Folder: shared/ui\nClass: PriceBadgeComponent\nSelector: ui-price-badge\nInputs: productId\nInjected: PricingApiService`,
+      passSnippet: `Folder: shared/ui\nClass: PriceBadgeComponent\nSelector: ui-price-badge\nInputs: amount\nInjected: TranslateService`,
+    },
+    {
+      shortLabel: "async RxJS",
+      id: mRxjs.id,
+      temperature: mRxjs.temperature,
+      message: mRxjs.message,
+      file: "src/app/catalog/catalog-search.component.ts",
+      line: 31,
+      href: `${BASE_PATH}guide/rules/angular/prefer-rxjs-for-async-coordination/`,
+      lang: "typescript",
+      failDelta: 2.08,
+      passDelta: -2.41,
+      failSource: `effect((onCleanup) => {\n  const q = this.query();\n  const t = setTimeout(() => this.api.search(q).subscribe(), 300);\n  onCleanup(() => clearTimeout(t));\n});`,
+      passSource: `copyShareUrl(url: string): void {\n  navigator.clipboard.writeText(url);\n  this.copied.set(true);\n  setTimeout(() => this.copied.set(false), 2000);\n}`,
+      failSnippet: `effect((onCleanup) => {\n  const q = this.query();\n  const t = setTimeout(() => this.api.search(q).subscribe(), 300);\n  onCleanup(() => clearTimeout(t));\n})`,
+      passSnippet: `copyShareUrl(url: string): void {\n  navigator.clipboard.writeText(url);\n  this.copied.set(true);\n  setTimeout(() => this.copied.set(false), 2000);\n}`,
+    },
+    {
+      shortLabel: "NgRx actions",
+      id: mNgrx.id,
+      temperature: mNgrx.temperature,
+      message: mNgrx.message,
+      file: "src/app/orders/orders.actions.ts",
+      line: 5,
+      href: `${BASE_PATH}guide/rules/ngrx/action-as-event/`,
+      lang: "typescript",
+      failDelta: 2.52,
+      passDelta: -2.86,
+      failSource: `export const loadOrders = createAction(\n  '[Orders Page] Load Orders'\n);`,
+      passSource: `export const loadOrdersSuccess = createAction(\n  '[Orders/API] Load Orders Success'\n);`,
+      failSnippet: `[Orders Page] Load Orders`,
+      passSnippet: `[Orders/API] Load Orders Success`,
+    },
+  ];
+
+  return specs.map((s) => ({
+    ...s,
+    failSourceHtml: highlightCode(s.failSource, s.lang),
+    passSourceHtml: highlightCode(s.passSource, s.lang),
+    failSnippetHtml: escapeHtml(s.failSnippet),
+    passSnippetHtml: escapeHtml(s.passSnippet),
+  }));
+}
+
 function renderHomePage() {
   const installCmd = "npm install -D @semlintjs/cli @semlintjs/angular @semlintjs/ngrx";
+  const wbRules = buildWorkbenchRules();
+  const initialRule = wbRules[0];
 
-  const failCode = hljs.highlight(
-`effect(() => {
-  this.totalPrice.set(this.subtotal() + this.tax());
-});
+  const wbTabsHtml = wbRules
+    .map(
+      (r, idx) =>
+        `<button type="button" class="wb-tab" role="tab" data-wb-tab="${idx}" aria-selected="${idx === 0 ? "true" : "false"}">${escapeHtml(r.shortLabel)}</button>`,
+    )
+    .join("");
 
-effect(() => {
-  this.categoryId();
-  this.selectedSubcategory.set('default');
-});`,
-    { language: "typescript" },
-  ).value;
-
-  const passCode = hljs.highlight(
-`effect(() => {
-  this.responseCache.set(this.requestKey(), this.payload());
-});
-
-effect(() => {
-  this.chart.setOption({ series: [{ data: this.points() }] });
-});`,
-    { language: "typescript" },
-  ).value;
-
-  const rules = [
+  const rulesTable = [
     {
       id: "angular/no-state-propagation-in-effect",
       pkg: "@semlintjs/angular",
@@ -502,103 +593,179 @@ effect(() => {
     },
   ];
 
-  const ruleRowsHtml = rules
+  const ruleRowsHtml = rulesTable
     .map(
       (r) => `
         <tr>
           <td><a href="${r.href}"><code>${escapeHtml(r.id)}</code></a></td>
           <td><code>${escapeHtml(r.pkg)}</code></td>
           <td>${escapeHtml(r.target)}</td>
-          <td>${escapeHtml(r.holdout)}</td>
+          <td class="metric-cell">${escapeHtml(r.holdout)}</td>
           <td>${escapeHtml(r.summary)}</td>
         </tr>
       `,
     )
     .join("\n");
 
+  const safeWbJson = JSON.stringify(wbRules).replace(/</g, "\\u003c");
+
   const bodyHtml = `
-    <main class="doc-front">
-      <header class="front-header">
-        <h1>SemLint</h1>
-        <p class="front-summary">
-          Local semantic linter for TypeScript, Angular, and NgRx. Combines deterministic AST extractors with 1.83 MB per-rule LoRA classifiers running on CPU over a shared <code>gemma-3-270m-it</code> base model.
-        </p>
-        <div class="front-actions">
-          <a href="${BASE_PATH}guide/getting-started/" class="btn-primary">Get started</a>
-          <div class="install-cmd">
-            <span class="prompt">$</span>
-            <code>${escapeHtml(installCmd)}</code>
-            <button type="button" class="copy-btn" data-copy-text="${escapeHtml(installCmd)}">Copy</button>
+    <main>
+      <header class="front-masthead">
+        <div class="front-masthead-inner">
+          <h1>Semantic lint rules that run on your CPU<span class="accent-mark">.</span></h1>
+          <p class="front-summary">
+            SemLint pairs TypeScript and Angular AST extractors with 1.83 MB LoRA adapters over a local <code>gemma-3-270m-it</code> base model. No API keys, no GPU, and no free-form text generation.
+          </p>
+          <div class="front-actions">
+            <a href="${BASE_PATH}guide/getting-started/" class="btn-primary">Get started</a>
+            <div class="install-cmd">
+              <span class="prompt">$</span>
+              <code>${escapeHtml(installCmd)}</code>
+              <button type="button" class="copy-btn" data-copy-text="${escapeHtml(installCmd)}">Copy</button>
+            </div>
           </div>
         </div>
       </header>
 
-      <section class="front-section">
-        <h2>Why AST-only rules miss these bugs</h2>
-        <p>
-          Syntactically, calling <code>.set()</code> on an Angular Signal looks identical to calling <code>.set()</code> on a <code>Map</code>, cache, or chart library. SemLint extracts the normalized snippet with an AST parser, then scores intent locally in a single forward pass.
-        </p>
-        <div class="compare-grid">
-          <div class="compare-pane">
-            <div class="compare-pane-head fail">
-              <span>Flagged</span>
-              <span class="sub">Use computed() or linkedSignal()</span>
-            </div>
-            <pre><code class="hljs language-typescript">${failCode}</code></pre>
+      <div class="doc-front-body">
+        <section class="front-section">
+          <div class="section-row-head">
+            <h2>Inspect how rules score code</h2>
+            <a href="${initialRule.href}" data-wb-doc-link>Open rule reference →</a>
           </div>
-          <div class="compare-pane">
-            <div class="compare-pane-head pass">
-              <span>Passes</span>
-              <span class="sub">Real non-reactive side effects</span>
-            </div>
-            <pre><code class="hljs language-typescript">${passCode}</code></pre>
-          </div>
-        </div>
-      </section>
+          <p>
+            Switch between all five shipped rules, toggle between original source and the AST-normalized snippet sent to the classifier, or drag the confidence threshold to see how calibrated scoring decides when to emit a warning.
+          </p>
 
-      <section class="front-section">
-        <h2>Shipped rules</h2>
-        <p>
-          All rules default to warnings (exit code <code>0</code>) unless <code>--max-warnings</code> is set. Holdout scores below come from independent domain-disjoint evaluation suites.
-        </p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Rule</th>
-                <th>Package</th>
-                <th>Target</th>
-                <th>Holdout</th>
-                <th>Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${ruleRowsHtml}
-            </tbody>
-          </table>
-        </div>
-      </section>
+          <div class="workbench" data-workbench>
+            <div class="wb-topbar">
+              <div class="wb-tabs" role="tablist" aria-label="Rule examples">
+                ${wbTabsHtml}
+              </div>
+              <div class="wb-view-switch">
+                <div class="seg-group" role="group" aria-label="Code representation">
+                  <button type="button" class="seg-opt" data-wb-mode="source" aria-pressed="true">Source</button>
+                  <button type="button" class="seg-opt" data-wb-mode="snippet" aria-pressed="false">AST snippet</button>
+                </div>
+              </div>
+            </div>
 
-      <section class="front-section">
-        <h2>How SemLint works</h2>
-        <div class="principles-grid">
-          <div class="principle">
-            <h3>Offline CPU execution</h3>
-            <p>Downloads and SHA256-verifies <code>llama-server</code>, the 279 MiB <code>Q8_0</code> base model, and rule adapters once. Source code stays on your machine, and snippet scores cache by content hash.</p>
-            <a href="${BASE_PATH}guide/getting-started/">CLI and CI setup</a>
+            <div class="wb-split">
+              <div class="wb-pane">
+                <div class="wb-pane-head">
+                  <span class="wb-verdict fail" data-wb-fail-verdict>Warning</span>
+                  <span class="wb-prob" data-wb-fail-prob>P(FAIL) = 0.953</span>
+                </div>
+                <pre><code class="hljs" data-wb-fail-code>${initialRule.failSourceHtml}</code></pre>
+                <div class="wb-meter-row">
+                  <div class="wb-meter-track">
+                    <div class="wb-meter-fill fail" data-wb-fail-fill style="width: 95.3%"></div>
+                    <div class="wb-threshold-pin" data-wb-pin style="left: 85%"></div>
+                  </div>
+                  <div class="wb-meter-meta">
+                    <span data-wb-fail-delta>Δ = +3.12</span>
+                    <span>sigmoid(Δ / T)</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="wb-pane">
+                <div class="wb-pane-head">
+                  <span class="wb-verdict pass" data-wb-pass-verdict>Pass</span>
+                  <span class="wb-prob" data-wb-pass-prob>P(FAIL) = 0.035</span>
+                </div>
+                <pre><code class="hljs" data-wb-pass-code>${initialRule.passSourceHtml}</code></pre>
+                <div class="wb-meter-row">
+                  <div class="wb-meter-track">
+                    <div class="wb-meter-fill pass" data-wb-pass-fill style="width: 3.5%"></div>
+                    <div class="wb-threshold-pin" data-wb-pin style="left: 85%"></div>
+                  </div>
+                  <div class="wb-meter-meta">
+                    <span data-wb-pass-delta>Δ = -3.45</span>
+                    <span>sigmoid(Δ / T)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="wb-controls">
+              <div class="wb-slider-wrap">
+                <label for="wb-threshold">Threshold (--threshold <span data-wb-threshold-val>0.85</span>)</label>
+                <input id="wb-threshold" class="wb-slider" type="range" min="0.50" max="0.98" step="0.01" value="0.85" data-wb-threshold />
+              </div>
+              <div class="wb-prob" data-wb-temp>T = ${initialRule.temperature}</div>
+            </div>
+
+            <div class="wb-diag" data-wb-diag>
+              <span class="diag-loc">${escapeHtml(initialRule.file)}:${initialRule.line}:1</span>  <span class="diag-sev">warning</span>  ${escapeHtml(initialRule.message)}  <span class="diag-rule">(${escapeHtml(initialRule.id)}, 95.3%)</span>
+            </div>
           </div>
-          <div class="principle">
-            <h3>Calibrated binary scoring</h3>
-            <p>Never generates free-form text. Each snippet runs one forward pass constrained to tokens <code>"0"</code> and <code>"1"</code>, then applies post-quantization temperature scaling against the rule threshold.</p>
-            <a href="${BASE_PATH}guide/architecture/">Read architecture</a>
+          <script id="wb-data" type="application/json">${safeWbJson}</script>
+        </section>
+
+        <section class="front-section">
+          <div class="section-row-head">
+            <h2>Shipped rules</h2>
+            <a href="${BASE_PATH}guide/rules/">Full benchmark table →</a>
           </div>
-          <div class="principle">
-            <h3>Contribute without a GPU</h3>
-            <p>Contributors submit a pure AST extractor, rubric, and seed/eval JSONL files to <code>staging</code>. Maintainers run the isolated training container, blind gate, and release to <code>main</code>.</p>
-            <a href="${BASE_PATH}guide/contributing/">Contribution guide</a>
+          <p>
+            Every rule exits with code <code>0</code> by default unless <code>--max-warnings</code> is exceeded. Holdout numbers come from independent domain-disjoint evaluation suites.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rule</th>
+                  <th>Package</th>
+                  <th>Target</th>
+                  <th>Holdout</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${ruleRowsHtml}
+              </tbody>
+            </table>
           </div>
-        </div>
-      </section>
+        </section>
+
+        <section class="front-section">
+          <div class="section-row-head">
+            <h2>Execution pipeline</h2>
+            <a href="${BASE_PATH}guide/architecture/">Architecture details →</a>
+          </div>
+          <p>
+            Each lint run separates deterministic AST analysis from local binary classification. Snippets are cached by content hash so repeat runs and <code>--diff</code> checks skip unchanged code.
+          </p>
+          <div class="pipeline-strip">
+            <div class="pipeline-step">
+              <div class="pipeline-step-index">Step 1</div>
+              <h3>Parse AST</h3>
+              <p>Parses TypeScript files, HTML templates, and inline <code>@Component</code> templates while resolving inline disable comments.</p>
+              <div class="pipeline-step-spec">.ts · .html · --diff</div>
+            </div>
+            <div class="pipeline-step">
+              <div class="pipeline-step-index">Step 2</div>
+              <h3>Extract snippet</h3>
+              <p>Pure per-rule extractors skip clearly safe code deterministically and normalize the remaining candidates.</p>
+              <div class="pipeline-step-spec">zero I/O · fast-skip</div>
+            </div>
+            <div class="pipeline-step">
+              <div class="pipeline-step-index">Step 3</div>
+              <h3>Single-pass logit</h3>
+              <p>Hot-swaps one LoRA per rule batch on CPU <code>llama-server</code> and constrains 1-token output to <code>"0"</code> and <code>"1"</code>.</p>
+              <div class="pipeline-step-spec">279 MiB + 1.83 MB</div>
+            </div>
+            <div class="pipeline-step">
+              <div class="pipeline-step-index">Step 4</div>
+              <h3>Calibrate &amp; emit</h3>
+              <p>Applies post-quantization temperature scaling <code>σ(Δ / T)</code>, compares to threshold, and writes stylish, JSON, or SARIF output.</p>
+              <div class="pipeline-step-spec">~20–50 ms uncached</div>
+            </div>
+          </div>
+        </section>
+      </div>
     </main>
   `;
 
