@@ -1,8 +1,8 @@
 # SemLint
 
-**A local, CPU-first semantic linter for TypeScript, Angular, and NgRx.**
+Local CPU semantic linter for TypeScript, Angular, and NgRx.
 
-SemLint catches architectural and naming anti-patterns that AST-only ESLint rules cannot — **100% offline on CPU**, with **zero API keys**, **zero cloud calls**, and **zero hallucinations**. Each rule pairs a deterministic AST extractor with a **1.83 MB LoRA adapter** running single-pass calibrated logit scoring on a shared 279 MiB base model (`gemma-3-270m-it` `Q8_0`).
+SemLint checks architectural and naming rules that AST-only ESLint rules cannot handle reliably. Each rule combines a deterministic AST extractor with a 1.83 MB LoRA adapter running single-pass calibrated logit scoring on a shared 279 MiB `gemma-3-270m-it` (`Q8_0`) base model. No API keys, no GPU, and no network calls after setup.
 
 ---
 
@@ -78,10 +78,10 @@ Block directives (`semlint-disable` / `semlint-enable`) and `semlint-disable-lin
 
 **Docs Website:** **[armenvardanyan.dev/semlint](https://armenvardanyan.dev/semlint/)**
 
-- **[Getting Started & CLI Reference](./docs/getting-started.md)** — Installation, CLI flags, CI workflows, environment variables, and inline suppressions.
-- **[Architecture & Overall Approach](./docs/architecture.md)** — How the AST + single-pass LoRA pipeline, temperature calibration, caching, training gate, and offline security model work.
-- **[Rules Reference](./docs/rules/README.md)** — Full rule index with PASS/FAIL examples, extractor behavior, and blind eval metrics.
-- **[Contributing Guide](./CONTRIBUTING.md)** — How to add a semantic rule (AST extractor, rubric, and seed/eval datasets targeting `staging` — no GPU or model training required).
+- **[Getting Started & CLI Reference](./docs/getting-started.md)**: installation, CLI flags, CI setup, environment variables, and inline suppressions.
+- **[Architecture & Overall Approach](./docs/architecture.md)**: AST extraction, single-pass LoRA scoring, temperature calibration, caching, training gate, and verification.
+- **[Rules Reference](./docs/rules/README.md)**: rule index with PASS/FAIL examples, extractor scope, and evaluation numbers.
+- **[Contributing Guide](./CONTRIBUTING.md)**: how to author a rule (AST extractor, rubric, and seed/eval JSONL files targeting `staging`).
 
 ---
 
@@ -89,13 +89,14 @@ Block directives (`semlint-disable` / `semlint-enable`) and `semlint-disable-lin
 
 ```text
 packages/
-  core/        @semlintjs/core    — Shared contracts, rule.json schema, Gemma prompt/calibration, AST guardrails
-  cli/         @semlintjs/cli     — Standalone CLI, AST parsers, llama-server bridge, cache, formatters
-  angular/     @semlintjs/angular — Angular rule pack
-  ngrx/        @semlintjs/ngrx    — NgRx rule pack
-  rxjs/        @semlintjs/rxjs    — RxJS rule pack (in development on staging)
+  core/        @semlintjs/core    Shared contracts, rule.json schema, Gemma prompt/calibration, AST guardrails
+  cli/         @semlintjs/cli     Standalone CLI, AST parsers, llama-server bridge, cache, formatters
+  angular/     @semlintjs/angular Angular rule pack
+  ngrx/        @semlintjs/ngrx    NgRx rule pack
+  rxjs/        @semlintjs/rxjs    RxJS rule pack (in development on staging)
 docs/          Architecture and per-rule documentation
-scripts/       CI guardrails & lockstep verification
+website/       Static documentation site generator
+scripts/       CI guardrails and lockstep verification
 training/      Sandboxed (--network=none) LoRA training, calibration, and blind GGUF evaluation pipeline
 ```
 

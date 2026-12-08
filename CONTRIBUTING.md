@@ -1,8 +1,6 @@
 # Contributing to SemLint
 
-Thank you for helping grow SemLint!
-
-**Contributors do not need a GPU, do not train models, and never submit binary `.gguf` weights.** You write a pure TypeScript AST extractor, a clear rubric, and a compact set of human-written examples targeting the **`staging`** branch. Maintainers handle sandboxed LoRA training, calibration, verification, and promotion to `main`.
+Contributors do not need a GPU, do not train models, and never submit binary `.gguf` weights. You write a pure TypeScript AST extractor, a rubric, and human-written seed/eval examples targeting the `staging` branch. Maintainers run sandboxed LoRA training, calibration, evaluation, and promotion to `main`.
 
 ---
 
@@ -44,7 +42,7 @@ npm run check:rules
 
 ### Before You Start: Is It a Good Fit for SemLint?
 
-SemLint is built for rules that depend on **intent, naming, or architectural meaning** — things a traditional ESLint AST rule either cannot detect or drowns in false positives trying to detect:
+SemLint is for rules that depend on intent, naming, or architectural role: cases where a plain AST check either misses the bug or produces too many false positives:
 - Good fit: *"Is this `effect()` deriving state or performing a real side effect?"*, *"Is this component a reusable presentational widget fetching data?"*, *"Is this NgRx action phrased as an event or a command?"*
 - Better suited for plain ESLint: pure syntax/formatting checks, unused imports, or patterns that a 10-line deterministic AST check already solves with 100% accuracy.
 
@@ -88,8 +86,8 @@ On `staging`, leave `adapter.url` and `adapter.sha256` as `null` and `temperatur
 ```
 
 Supported `languages` values:
-- `"typescript"` — receives the `@typescript-eslint/parser` AST for `.ts`, `.tsx`, `.mts`, and `.cts` files.
-- `"angular-template"` — receives the `@angular-eslint/template-parser` AST for both `.html` files and inline `@Component({ template })` strings inside any `.ts` file (source locations are automatically mapped back to the host `.ts` file).
+- `"typescript"`: receives the `@typescript-eslint/parser` AST for `.ts`, `.tsx`, `.mts`, and `.cts` files.
+- `"angular-template"`: receives the `@angular-eslint/template-parser` AST for both `.html` files and inline `@Component({ template })` strings inside any `.ts` file (source locations are automatically mapped back to the host `.ts` file).
 
 ### 3. Write `extractor.ts`
 
@@ -117,7 +115,7 @@ Cover:
 ### 5. Write `RUBRIC.md`
 
 Document the exact semantic boundary so reviewers and maintainers agree on every edge case:
-- Clear definition of **Label `0` (PASS)** with concrete examples and borderline defaults (when genuinely ambiguous, default to `0` PASS — SemLint strongly prefers zero false positives).
+- Clear definition of **Label `0` (PASS)** with concrete examples and borderline defaults (when genuinely ambiguous, default to `0` PASS to avoid false positives).
 - Clear definition of **Label `1` (FAIL)** grouped by anti-pattern category with concrete examples.
 - Expected snippet format produced by `extractor.ts`.
 

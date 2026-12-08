@@ -1,6 +1,6 @@
 # Getting Started & CLI Reference
 
-Install SemLint and run semantic checks on your TypeScript, Angular, and NgRx code in under a minute — 100% locally on CPU.
+Install SemLint and run local semantic checks on TypeScript, Angular, and NgRx code on CPU.
 
 ---
 

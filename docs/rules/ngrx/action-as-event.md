@@ -58,7 +58,7 @@ export const orderMarkedShipped = createAction('[Orders] Order Marked Shipped', 
 export const invoicePaid = createAction('[Billing API] Invoice Paid', props<{ id: string }>());
 ```
 
-- **Standard NgRx API/effect outcome suffixes** (`Success`, `Failure`, `Succeeded`, `Failed`) — even when phrased with a leading base verb:
+- **Standard NgRx API/effect outcome suffixes** (`Success`, `Failure`, `Succeeded`, `Failed`), even when phrased with a leading base verb:
 
 ```ts
 export const ProductsApiActions = createActionGroup({

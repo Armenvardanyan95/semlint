@@ -1,6 +1,6 @@
 # SemLint Architecture & Overall Approach
 
-SemLint is a **local, CPU-first semantic linter** for TypeScript, Angular, and NgRx. It catches naming and architectural anti-patterns that traditional AST-only linters cannot reliably detect — without cloud APIs, API keys, GPUs, or LLM hallucinations.
+SemLint is a local CPU semantic linter for TypeScript, Angular, and NgRx. It checks naming and architectural rules that AST-only linters cannot reliably separate from valid code, without external APIs, GPUs, or free-form text generation.
 
 ---
 
@@ -61,7 +61,7 @@ Source files (.ts, .tsx, .mts, .cts, .html)
 The model never reads whole raw source files. Each rule defines a pure, side-effect-free `extractor.ts` that:
 - Isolates only the construct that matters (e.g., an `effect()` callback, a normalized `(<event>) -> <handler>` pair, or a structured `@Component` dependency summary).
 - Deterministically skips code that cannot violate the rule (e.g., presentational components with zero non-platform DI and no data calls, or pure `ngOnDestroy` cleanup methods).
-- Preserves exact 1-based line and 0-based column `loc` coordinates — including for inline `@Component({ template })` strings inside `.ts` files.
+- Preserves exact 1-based line and 0-based column `loc` coordinates, including for inline `@Component({ template })` strings inside `.ts` files.
 
 ### 2. Shared Tiny Base Model + Per-Rule 1.83 MB LoRA Adapters
 
@@ -93,7 +93,7 @@ From the returned probabilities, SemLint computes the exact logit margin:
 
 $$\Delta = \log P(\text{"1"}) - \log P(\text{"0"})$$
 
-Warning messages are static, human-authored strings in `rule.json`. The model only decides *whether* and *how confidently* a snippet matches the rule — it can never invent a warning message or cite a non-existent line number.
+Warning messages are static, human-authored strings in `rule.json`. The model only outputs a calibrated score for an extracted snippet; it cannot generate warning prose or fabricate line numbers.
 
 ### 4. Deterministic CPU Precision & Post-Quantization Temperature Scaling
 
@@ -115,7 +115,7 @@ Because `T` is calibrated post-quantization on the exact inference engine users 
   - Editing unrelated lines or comments in a file does not invalidate unchanged snippets.
   - Adjusting `--threshold` applies instantly from cache without re-running inference.
   - Updating a rule's LoRA adapter or `promptTemplate` invalidates only that rule's cache entries.
-- **Diff mode (`--diff [ref]`):** Extracts snippets only from changed files and filters to snippets whose `loc` overlaps git diff hunks — ideal for fast CI pull-request checks.
+- **Diff mode (`--diff [ref]`):** Extracts snippets only from changed files and filters to snippets whose `loc` overlaps git diff hunks for fast CI pull-request checks.
 
 ---
 
@@ -153,6 +153,6 @@ Every rule shipped on `main` goes through a strict, reproducible pipeline before
 - **Per-snippet latency:** ~20–50 ms per uncached snippet on modern CPUs.
 - **Cold vs. warm runs:** Multi-thousand-file Angular repos typically scan in ~15–75 seconds cold; warm runs and `--diff` PR checks finish in milliseconds to a few seconds.
 - **Environment variables:**
-  - `SEMLINT_CACHE_DIR` — override cache directory (default: `$XDG_CACHE_HOME/semlint` or `~/.cache/semlint`).
-  - `SEMLINT_LLAMA_SERVER_PATH` — use a pre-installed `llama-server` binary.
-  - `SEMLINT_ACCEPT_GEMMA_TERMS=1` — non-interactive Gemma Terms acceptance for CI.
+  - `SEMLINT_CACHE_DIR`: override cache directory (default: `$XDG_CACHE_HOME/semlint` or `~/.cache/semlint`).
+  - `SEMLINT_LLAMA_SERVER_PATH`: use a pre-installed `llama-server` binary.
+  - `SEMLINT_ACCEPT_GEMMA_TERMS=1`: non-interactive Gemma Terms acceptance for CI.
