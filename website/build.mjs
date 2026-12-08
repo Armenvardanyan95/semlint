@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -14,6 +15,16 @@ const GITHUB_REPO = "https://github.com/Armenvardanyan95/semlint";
 const GITHUB_BLOB_MAIN = `${GITHUB_REPO}/blob/main`;
 const rawBase = process.env.BASE_PATH ?? "/semlint/";
 const BASE_PATH = rawBase.endsWith("/") ? rawBase : `${rawBase}/`;
+
+function contentHash(filePath) {
+  return crypto.createHash("sha256").update(fs.readFileSync(filePath)).digest("hex").slice(0, 8);
+}
+
+const ASSETS = {
+  css: `assets/styles.${contentHash(path.join(srcDir, "styles.css"))}.css`,
+  js: `assets/client.${contentHash(path.join(srcDir, "client.js"))}.js`,
+  logo: `assets/logo.${contentHash(path.join(srcDir, "logo.svg"))}.svg`,
+};
 
 const cliPkg = JSON.parse(fs.readFileSync(path.join(repoRoot, "packages/cli/package.json"), "utf8"));
 const CLI_VERSION = cliPkg.version ?? "0.1.1";
@@ -325,7 +336,7 @@ function renderSidebar(activeRoute) {
         ${ICONS.menu}
       </button>
       <a href="${BASE_PATH}" class="mobile-brand">
-        <img src="${BASE_PATH}assets/logo.svg" alt="" />
+        <img src="${BASE_PATH}${ASSETS.logo}" alt="" />
         <span>SemLint</span>
       </a>
       <div class="sidebar-controls">
@@ -343,7 +354,7 @@ function renderSidebar(activeRoute) {
     <nav class="sidebar" aria-label="Main navigation">
       <div class="sidebar-header">
         <a href="${BASE_PATH}" class="logo-link">
-          <img src="${BASE_PATH}assets/logo.svg" alt="" />
+          <img src="${BASE_PATH}${ASSETS.logo}" alt="" />
           <span>SemLint</span>
         </a>
         <div class="sidebar-controls">
@@ -396,7 +407,7 @@ function renderShell({ title, description, activeRoute, bodyHtml }) {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${escapeHtml(fullTitle)}</title>
     <meta name="description" content="${escapeHtml(description)}" />
-    <link rel="icon" type="image/svg+xml" href="${BASE_PATH}assets/logo.svg" />
+    <link rel="icon" type="image/svg+xml" href="${BASE_PATH}${ASSETS.logo}" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -411,7 +422,7 @@ function renderShell({ title, description, activeRoute, bodyHtml }) {
         }
       })();
     </script>
-    <link rel="stylesheet" href="${BASE_PATH}assets/styles.css" />
+    <link rel="stylesheet" href="${BASE_PATH}${ASSETS.css}" />
   </head>
   <body data-search-index="${BASE_PATH}search-index.json">
     <div class="app-shell">
@@ -433,7 +444,7 @@ function renderShell({ title, description, activeRoute, bodyHtml }) {
       </div>
     </div>
 
-    <script src="${BASE_PATH}assets/client.js" defer></script>
+    <script src="${BASE_PATH}${ASSETS.js}" defer></script>
   </body>
 </html>
 `;
@@ -904,9 +915,9 @@ function build() {
   fs.rmSync(distDir, { recursive: true, force: true });
   fs.mkdirSync(path.join(distDir, "assets"), { recursive: true });
 
-  for (const file of ["styles.css", "client.js", "logo.svg"]) {
-    fs.copyFileSync(path.join(srcDir, file), path.join(distDir, "assets", file));
-  }
+  fs.copyFileSync(path.join(srcDir, "styles.css"), path.join(distDir, ASSETS.css));
+  fs.copyFileSync(path.join(srcDir, "client.js"), path.join(distDir, ASSETS.js));
+  fs.copyFileSync(path.join(srcDir, "logo.svg"), path.join(distDir, ASSETS.logo));
 
   writePage("index.html", renderHomePage());
 

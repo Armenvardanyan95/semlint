@@ -463,8 +463,9 @@ pre {
 .install-cmd {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   max-width: 100%;
+  min-width: 0;
   padding: 8px 10px 8px 14px;
   border-radius: 4px;
   border: 1px solid var(--sl-border-strong);
@@ -472,7 +473,16 @@ pre {
   font-family: var(--sl-font-mono);
   font-size: var(--text-sm);
   color: var(--sl-text-strong);
+}
+
+.install-cmd code {
   overflow-x: auto;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
 }
 
 .install-cmd .prompt {
@@ -1489,6 +1499,19 @@ html.light-theme .hljs-name {
 
   .doc-front-body {
     padding: 0 20px 48px;
+  }
+
+  .wb-topbar {
+    flex-direction: column;
+  }
+
+  .wb-tabs {
+    border-bottom: 1px solid var(--sl-border);
+  }
+
+  .wb-view-switch {
+    margin-left: 0;
+    justify-content: flex-start;
   }
 
   .wb-split {
