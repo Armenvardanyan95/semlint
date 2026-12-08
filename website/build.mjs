@@ -15,35 +15,30 @@ const GITHUB_BLOB_MAIN = `${GITHUB_REPO}/blob/main`;
 const rawBase = process.env.BASE_PATH ?? "/semlint/";
 const BASE_PATH = rawBase.endsWith("/") ? rawBase : `${rawBase}/`;
 
-// Read CLI version dynamically from packages/cli/package.json
 const cliPkg = JSON.parse(fs.readFileSync(path.join(repoRoot, "packages/cli/package.json"), "utf8"));
 const CLI_VERSION = cliPkg.version ?? "0.1.1";
 
-/**
- * Canonical NgRx-style Guide Menu structure.
- * Every route maps directly to a single-source-of-truth Markdown file in the repo.
- */
 const GUIDE_SECTIONS = [
   {
-    title: "Getting Started",
+    title: "Getting started",
     items: [
       {
-        title: "Overview & CLI",
+        title: "Installation and CLI",
         route: "guide/getting-started",
         source: "docs/getting-started.md",
       },
       {
-        title: "Architecture & Approach",
+        title: "Architecture",
         route: "guide/architecture",
         source: "docs/architecture.md",
       },
     ],
   },
   {
-    title: "Angular Rules",
+    title: "Angular rules",
     items: [
       {
-        title: "Rules Reference",
+        title: "All rules",
         route: "guide/rules",
         source: "docs/rules/README.md",
       },
@@ -70,7 +65,7 @@ const GUIDE_SECTIONS = [
     ],
   },
   {
-    title: "NgRx Rules",
+    title: "NgRx rules",
     items: [
       {
         title: "action-as-event",
@@ -83,7 +78,7 @@ const GUIDE_SECTIONS = [
     title: "Contributing",
     items: [
       {
-        title: "Contribution Guide",
+        title: "Contribution guide",
         route: "guide/contributing",
         source: "CONTRIBUTING.md",
       },
@@ -91,7 +86,6 @@ const GUIDE_SECTIONS = [
   },
 ];
 
-// Flatten menu for Previous / Next pagination and lookup by source path
 const FLATTENED_PAGES = [];
 const SOURCE_TO_ROUTE = new Map();
 
@@ -130,10 +124,6 @@ function slugify(text) {
     .replace(/^-+|-+$/g, "");
 }
 
-/**
- * Converts clean LaTeX math expressions used in docs/architecture.md into
- * readable styled mathematical typography without heavy client-side JS.
- */
 function preprocessMath(markdown) {
   const formatTex = (tex) =>
     tex
@@ -153,12 +143,10 @@ function preprocessMath(markdown) {
       })
       .replace(/ - /g, " − ");
 
-  // Display math: $$...$$
   let out = markdown.replace(/\$\$([\s\S]+?)\$\$/g, (_m, expr) => {
     return `\n<div class="math-block">${formatTex(expr)}</div>\n`;
   });
 
-  // Inline math: $...$ (avoid matching inside code spans)
   out = out.replace(/(`[^`]*`)|\$([^$\n]+?)\$/g, (match, codeSpan, expr) => {
     if (codeSpan) return codeSpan;
     return `<span class="math-inline">${formatTex(expr)}</span>`;
@@ -167,10 +155,6 @@ function preprocessMath(markdown) {
   return out;
 }
 
-/**
- * Rewrites relative markdown links so doc-to-doc links navigate cleanly inside
- * the website and source links point to GitHub blob URLs.
- */
 function resolveHref(href, currentAbsSource) {
   if (!href || href.startsWith("#") || /^(https?:|mailto:)/i.test(href)) {
     return href;
@@ -184,7 +168,6 @@ function resolveHref(href, currentAbsSource) {
     return `${SOURCE_TO_ROUTE.get(absTarget)}${hashSuffix}`;
   }
 
-  // Fallback to GitHub file view for source code / legal docs
   const relFromRepo = path.relative(repoRoot, absTarget).replace(/\\/g, "/");
   if (!relFromRepo.startsWith("..")) {
     return `${GITHUB_BLOB_MAIN}/${relFromRepo}${hashSuffix}`;
@@ -197,10 +180,7 @@ function renderMarkdown(markdown, currentAbsSource) {
   const headings = [];
   const usedSlugs = new Map();
 
-  const marked = new Marked({
-    gfm: true,
-    breaks: false,
-  });
+  const marked = new Marked({ gfm: true, breaks: false });
 
   const renderer = {
     heading({ tokens, depth }) {
@@ -283,29 +263,25 @@ function renderMarkdown(markdown, currentAbsSource) {
   return { html, headings, firstH1, plainText };
 }
 
-// Inline SVG icons (zero external icon font dependency!)
 const ICONS = {
-  menu: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>`,
-  close: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>`,
-  theme: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
+  menu: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>`,
+  close: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>`,
+  theme: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
   search: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>`,
-  home: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>`,
-  rules: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
-  layers: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
-  heart: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
-  code: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+  home: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>`,
+  rules: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
+  layers: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+  contrib: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg>`,
+  code: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
   chevron: `<svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>`,
-  cpu: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>`,
-  shield: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>`,
-  spark: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
 };
 
 function renderSidebar(activeRoute) {
   const topLinks = [
-    { label: "Home", href: BASE_PATH, active: activeRoute === "", icon: ICONS.home },
-    { label: "Rules Reference", href: `${BASE_PATH}guide/rules/`, active: activeRoute === "guide/rules", icon: ICONS.rules },
+    { label: "Overview", href: BASE_PATH, active: activeRoute === "", icon: ICONS.home },
+    { label: "Rules", href: `${BASE_PATH}guide/rules/`, active: activeRoute === "guide/rules", icon: ICONS.rules },
     { label: "Architecture", href: `${BASE_PATH}guide/architecture/`, active: activeRoute === "guide/architecture", icon: ICONS.layers },
-    { label: "Contributing", href: `${BASE_PATH}guide/contributing/`, active: activeRoute === "guide/contributing", icon: ICONS.heart },
+    { label: "Contributing", href: `${BASE_PATH}guide/contributing/`, active: activeRoute === "guide/contributing", icon: ICONS.contrib },
     { label: "GitHub", href: GITHUB_REPO, active: false, icon: ICONS.code, external: true },
   ];
 
@@ -347,10 +323,10 @@ function renderSidebar(activeRoute) {
         <span>SemLint</span>
       </a>
       <div class="sidebar-controls">
-        <button type="button" class="icon-btn" data-open-search aria-label="Search docs">
+        <button type="button" class="icon-btn" data-open-search aria-label="Search documentation">
           ${ICONS.search}
         </button>
-        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle color theme">
           ${ICONS.theme}
         </button>
       </div>
@@ -361,33 +337,30 @@ function renderSidebar(activeRoute) {
     <nav class="sidebar" aria-label="Main navigation">
       <div class="sidebar-header">
         <a href="${BASE_PATH}" class="logo-link">
-          <img src="${BASE_PATH}assets/logo.svg" alt="SemLint logo" />
+          <img src="${BASE_PATH}assets/logo.svg" alt="" />
           <span>SemLint</span>
         </a>
         <div class="sidebar-controls">
-          <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme">
+          <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle color theme">
             ${ICONS.theme}
           </button>
-          <button type="button" class="icon-btn close-menu-btn" data-close-menu aria-label="Close menu">
+          <button type="button" class="icon-btn close-menu-btn" data-close-menu aria-label="Close navigation menu">
             ${ICONS.close}
           </button>
         </div>
       </div>
 
-      <div class="version-pill">
-        <span>@semlintjs/cli</span>
-        <span class="badge">v${escapeHtml(CLI_VERSION)}</span>
-      </div>
+      <div class="sidebar-meta">CLI v${escapeHtml(CLI_VERSION)}</div>
 
       <button type="button" class="search-trigger" data-open-search>
-        <span class="search-trigger-left">${ICONS.search}<span>Search docs...</span></span>
-        <span class="kbd">⌘K</span>
+        <span class="search-trigger-left">${ICONS.search}<span>Search docs</span></span>
+        <span class="search-shortcut">/</span>
       </button>
 
       <hr />
       ${topNavHtml}
       <hr />
-      <h2 class="guide-header">Guide</h2>
+      <div class="guide-header">Guide</div>
       ${sectionsHtml}
     </nav>
   `;
@@ -396,9 +369,9 @@ function renderSidebar(activeRoute) {
 function renderSiteFooter() {
   return `
     <footer class="site-footer">
-      <div>SemLint — MIT License · Base model &amp; LoRAs subject to <a href="${GITHUB_BLOB_MAIN}/GEMMA_TERMS.md" target="_blank" rel="noopener noreferrer">Gemma Terms of Use</a></div>
+      <div>MIT License. Base model and adapters are subject to the <a href="${GITHUB_BLOB_MAIN}/GEMMA_TERMS.md" target="_blank" rel="noopener noreferrer">Gemma Terms of Use</a>.</div>
       <div class="site-footer-links">
-        <a href="${BASE_PATH}guide/getting-started/">Getting Started</a>
+        <a href="${BASE_PATH}guide/getting-started/">Installation</a>
         <a href="${BASE_PATH}guide/rules/">Rules</a>
         <a href="${BASE_PATH}guide/architecture/">Architecture</a>
         <a href="${BASE_PATH}guide/contributing/">Contributing</a>
@@ -409,7 +382,7 @@ function renderSiteFooter() {
 }
 
 function renderShell({ title, description, activeRoute, bodyHtml }) {
-  const fullTitle = title === "SemLint" ? "SemLint — Local CPU-First Semantic Linter" : `${title} · SemLint`;
+  const fullTitle = title === "SemLint" ? "SemLint Documentation" : `${title} | SemLint`;
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -421,7 +394,7 @@ function renderShell({ title, description, activeRoute, bodyHtml }) {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oxanium:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <script>
@@ -448,7 +421,7 @@ function renderShell({ title, description, activeRoute, bodyHtml }) {
         <div class="search-input-wrap">
           ${ICONS.search}
           <input type="search" class="search-input" placeholder="Search rules, CLI flags, architecture..." autocomplete="off" />
-          <span class="kbd">ESC</span>
+          <span class="search-shortcut">Esc</span>
         </div>
         <div class="search-results"></div>
       </div>
@@ -463,122 +436,167 @@ function renderShell({ title, description, activeRoute, bodyHtml }) {
 function renderHomePage() {
   const installCmd = "npm install -D @semlintjs/cli @semlintjs/angular @semlintjs/ngrx";
 
-  const shippedRules = [
+  const failCode = hljs.highlight(
+`effect(() => {
+  this.totalPrice.set(this.subtotal() + this.tax());
+});
+
+effect(() => {
+  this.categoryId();
+  this.selectedSubcategory.set('default');
+});`,
+    { language: "typescript" },
+  ).value;
+
+  const passCode = hljs.highlight(
+`effect(() => {
+  this.responseCache.set(this.requestKey(), this.payload());
+});
+
+effect(() => {
+  this.chart.setOption({ series: [{ data: this.points() }] });
+});`,
+    { language: "typescript" },
+  ).value;
+
+  const rules = [
     {
       id: "angular/no-state-propagation-in-effect",
       pkg: "@semlintjs/angular",
-      metric: "100% P · 100% R",
-      summary: "Flags effect() deriving or propagating state instead of computed(), linkedSignal(), or resource().",
+      target: ".ts",
+      holdout: "100% P / 100% R",
+      summary: "Flags effect() callbacks deriving or syncing state instead of computed(), linkedSignal(), or resource().",
       href: `${BASE_PATH}guide/rules/angular/no-state-propagation-in-effect/`,
     },
     {
       id: "angular/event-handler-names-action",
       pkg: "@semlintjs/angular",
-      metric: "100% P · 100% R",
-      summary: "Flags template event handlers named after DOM events (handleClick) instead of intent (saveProfile).",
+      target: ".html, inline",
+      holdout: "100% P / 100% R",
+      summary: "Flags template handlers named after DOM events (handleClick) rather than what they do (saveProfile).",
       href: `${BASE_PATH}guide/rules/angular/event-handler-names-action/`,
     },
     {
       id: "angular/no-data-fetching-in-presentational-component",
       pkg: "@semlintjs/angular",
-      metric: "100% P · 87.5% R",
-      summary: "Flags reusable presentational UI components fetching data or coupling directly to global stores.",
+      target: ".ts",
+      holdout: "100% P / 87.5% R",
+      summary: "Flags presentational UI components injecting HttpClient, API services, or global stores.",
       href: `${BASE_PATH}guide/rules/angular/no-data-fetching-in-presentational-component/`,
     },
     {
       id: "angular/prefer-rxjs-for-async-coordination",
       pkg: "@semlintjs/angular",
-      metric: "100% P · 95.0% R",
-      summary: "Flags hand-rolled debounce, throttle, cancellation/race guards, polling, retries, or queues.",
+      target: ".ts",
+      holdout: "100% P / 95.0% R",
+      summary: "Flags hand-rolled debounce, throttle, cancellation guards, polling, retry loops, or queues.",
       href: `${BASE_PATH}guide/rules/angular/prefer-rxjs-for-async-coordination/`,
     },
     {
       id: "ngrx/action-as-event",
       pkg: "@semlintjs/ngrx",
-      metric: "100% P · 100% R",
-      summary: "Flags NgRx actions phrased as imperative commands instead of past-tense events (Good Action Hygiene).",
+      target: ".ts",
+      holdout: "100% P / 100% R",
+      summary: "Flags NgRx actions written as imperative commands instead of past-tense events.",
       href: `${BASE_PATH}guide/rules/ngrx/action-as-event/`,
     },
   ];
 
-  const ruleCardsHtml = shippedRules
+  const ruleRowsHtml = rules
     .map(
       (r) => `
-        <a href="${r.href}" class="rule-card">
-          <div class="rule-card-top">
-            <span class="rule-pkg">${escapeHtml(r.pkg)}</span>
-            <span class="rule-metric">${escapeHtml(r.metric)}</span>
-          </div>
-          <div class="rule-card-title">${escapeHtml(r.id)}</div>
-          <p>${escapeHtml(r.summary)}</p>
-        </a>
+        <tr>
+          <td><a href="${r.href}"><code>${escapeHtml(r.id)}</code></a></td>
+          <td><code>${escapeHtml(r.pkg)}</code></td>
+          <td>${escapeHtml(r.target)}</td>
+          <td>${escapeHtml(r.holdout)}</td>
+          <td>${escapeHtml(r.summary)}</td>
+        </tr>
       `,
     )
     .join("\n");
 
   const bodyHtml = `
-    <main class="home-page">
-      <section class="hero-banner">
-        <div class="hero-glow" aria-hidden="true"></div>
-        <div class="hero-inner">
-          <img src="${BASE_PATH}assets/logo.svg" alt="SemLint" class="hero-logo" />
-          <div class="hero-eyebrow">100% Local CPU · Zero API Keys · Zero Hallucinations</div>
-          <h1>Semantic Linting for TypeScript, Angular &amp; NgRx</h1>
-          <p class="hero-subtitle">
-            Catch architectural and naming anti-patterns that AST-only ESLint rules miss — powered by deterministic AST extractors and 1.83&nbsp;MB per-rule LoRA adapters on a shared local <code>gemma-3-270m-it</code> model.
-          </p>
-          <div class="cta-row">
-            <a href="${BASE_PATH}guide/getting-started/" class="btn btn-primary">Get Started</a>
-            <a href="${BASE_PATH}guide/rules/" class="btn btn-secondary">Browse Rules</a>
-            <a href="${GITHUB_REPO}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
-          </div>
-          <div class="install-pill">
+    <main class="doc-front">
+      <header class="front-header">
+        <h1>SemLint</h1>
+        <p class="front-summary">
+          Local semantic linter for TypeScript, Angular, and NgRx. Combines deterministic AST extractors with 1.83 MB per-rule LoRA classifiers running on CPU over a shared <code>gemma-3-270m-it</code> base model.
+        </p>
+        <div class="front-actions">
+          <a href="${BASE_PATH}guide/getting-started/" class="btn-primary">Get started</a>
+          <div class="install-cmd">
             <span class="prompt">$</span>
             <code>${escapeHtml(installCmd)}</code>
-            <button type="button" class="copy-inline-btn" data-copy-text="${escapeHtml(installCmd)}">Copy</button>
+            <button type="button" class="copy-btn" data-copy-text="${escapeHtml(installCmd)}">Copy</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="front-section">
+        <h2>Why AST-only rules miss these bugs</h2>
+        <p>
+          Syntactically, calling <code>.set()</code> on an Angular Signal looks identical to calling <code>.set()</code> on a <code>Map</code>, cache, or chart library. SemLint extracts the normalized snippet with an AST parser, then scores intent locally in a single forward pass.
+        </p>
+        <div class="compare-grid">
+          <div class="compare-pane">
+            <div class="compare-pane-head fail">
+              <span>Flagged</span>
+              <span class="sub">Use computed() or linkedSignal()</span>
+            </div>
+            <pre><code class="hljs language-typescript">${failCode}</code></pre>
+          </div>
+          <div class="compare-pane">
+            <div class="compare-pane-head pass">
+              <span>Passes</span>
+              <span class="sub">Real non-reactive side effects</span>
+            </div>
+            <pre><code class="hljs language-typescript">${passCode}</code></pre>
           </div>
         </div>
       </section>
 
-      <section class="home-section">
-        <div class="styled-box-grid">
-          <div class="styled-box">
-            <div class="styled-box-icon">${ICONS.cpu}</div>
-            <h2>100% Offline on CPU</h2>
-            <p>Runs locally across macOS, Linux, and Windows with zero cloud calls, zero API keys, and SHA256-verified weights. Warm runs and <code>--diff</code> PR checks finish in milliseconds.</p>
-            <a href="${BASE_PATH}guide/getting-started/" class="box-link">Install &amp; CLI guide →</a>
-          </div>
-
-          <div class="styled-box">
-            <div class="styled-box-icon">${ICONS.spark}</div>
-            <h2>Single-Pass Calibrated Logits</h2>
-            <p>Never generates free-form text and cannot hallucinate warnings. Every snippet runs a single constrained <code>"0"</code>/<code>"1"</code> forward pass with post-quantization temperature scaling.</p>
-            <a href="${BASE_PATH}guide/architecture/" class="box-link">Read the architecture →</a>
-          </div>
-
-          <div class="styled-box">
-            <div class="styled-box-icon">${ICONS.shield}</div>
-            <h2>Zero-FP Blind Holdouts</h2>
-            <p>Every shipped rule passes a 120-case blind gate (&ge;95% precision), real-world OSS benchmarks on Angular &amp; NgRx repos, and an independent domain-disjoint holdout at 100% precision.</p>
-            <a href="${BASE_PATH}guide/rules/" class="box-link">Explore shipped rules →</a>
-          </div>
-
-          <div class="styled-box">
-            <div class="styled-box-icon">${ICONS.heart}</div>
-            <h2>Contribute Without a GPU</h2>
-            <p>Contributors write a pure TypeScript AST extractor, a clear rubric, and human-written examples targeting <code>staging</code>. Maintainers handle sandboxed LoRA training and verification.</p>
-            <a href="${BASE_PATH}guide/contributing/" class="box-link">Contribution guide →</a>
-          </div>
+      <section class="front-section">
+        <h2>Shipped rules</h2>
+        <p>
+          All rules default to warnings (exit code <code>0</code>) unless <code>--max-warnings</code> is set. Holdout scores below come from independent domain-disjoint evaluation suites.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rule</th>
+                <th>Package</th>
+                <th>Target</th>
+                <th>Holdout</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${ruleRowsHtml}
+            </tbody>
+          </table>
         </div>
       </section>
 
-      <section class="home-section" style="padding-top: 8px;">
-        <div class="section-heading">
-          <h2>Shipped Rules</h2>
-          <a href="${BASE_PATH}guide/rules/">View full benchmark table →</a>
-        </div>
-        <div class="rule-cards">
-          ${ruleCardsHtml}
+      <section class="front-section">
+        <h2>How SemLint works</h2>
+        <div class="principles-grid">
+          <div class="principle">
+            <h3>Offline CPU execution</h3>
+            <p>Downloads and SHA256-verifies <code>llama-server</code>, the 279 MiB <code>Q8_0</code> base model, and rule adapters once. Source code stays on your machine, and snippet scores cache by content hash.</p>
+            <a href="${BASE_PATH}guide/getting-started/">CLI and CI setup</a>
+          </div>
+          <div class="principle">
+            <h3>Calibrated binary scoring</h3>
+            <p>Never generates free-form text. Each snippet runs one forward pass constrained to tokens <code>"0"</code> and <code>"1"</code>, then applies post-quantization temperature scaling against the rule threshold.</p>
+            <a href="${BASE_PATH}guide/architecture/">Read architecture</a>
+          </div>
+          <div class="principle">
+            <h3>Contribute without a GPU</h3>
+            <p>Contributors submit a pure AST extractor, rubric, and seed/eval JSONL files to <code>staging</code>. Maintainers run the isolated training container, blind gate, and release to <code>main</code>.</p>
+            <a href="${BASE_PATH}guide/contributing/">Contribution guide</a>
+          </div>
         </div>
       </section>
     </main>
@@ -587,7 +605,7 @@ function renderHomePage() {
   return renderShell({
     title: "SemLint",
     description:
-      "A local, CPU-first semantic linter for TypeScript, Angular, and NgRx powered by deterministic AST extractors and tiny per-rule LoRA adapters.",
+      "Local CPU semantic linter for TypeScript, Angular, and NgRx combining AST extractors with calibrated LoRA classifiers.",
     activeRoute: "",
     bodyHtml,
   });
@@ -658,7 +676,7 @@ function renderArticlePage(page, index) {
       <div class="article-container">
         <div class="breadcrumb">
           <span>Guide</span>
-          <span class="sep">/</span>
+          <span>/</span>
           <span>${escapeHtml(page.section)}</span>
         </div>
         <article class="markdown-body">
@@ -683,7 +701,7 @@ function renderArticlePage(page, index) {
       title: firstH1,
       section: page.section,
       url: page.url,
-      excerpt: excerpt + (plainText.length > 160 ? "…" : ""),
+      excerpt: excerpt + (plainText.length > 160 ? "..." : ""),
       text: plainText.slice(0, 4000),
     },
   };
@@ -695,8 +713,8 @@ function renderNotFoundPage() {
       <div class="article-container">
         <article class="markdown-body">
           <h1>Page not found</h1>
-          <p>The documentation page you requested doesn't exist or has moved.</p>
-          <p><a href="${BASE_PATH}">Return to SemLint Home →</a> or <a href="${BASE_PATH}guide/rules/">browse all rules →</a>.</p>
+          <p>The documentation page you requested does not exist.</p>
+          <p><a href="${BASE_PATH}">Return to overview</a> or <a href="${BASE_PATH}guide/rules/">view all rules</a>.</p>
         </article>
       </div>
     </div>
@@ -719,21 +737,18 @@ function build() {
   fs.rmSync(distDir, { recursive: true, force: true });
   fs.mkdirSync(path.join(distDir, "assets"), { recursive: true });
 
-  // Copy static assets
   for (const file of ["styles.css", "client.js", "logo.svg"]) {
     fs.copyFileSync(path.join(srcDir, file), path.join(distDir, "assets", file));
   }
 
-  // Home page
   writePage("index.html", renderHomePage());
 
-  // Guide & rule pages
   const searchIndex = [
     {
-      title: "SemLint Home",
+      title: "SemLint Overview",
       section: "Overview",
       url: BASE_PATH,
-      excerpt: "Local, CPU-first semantic linter for TypeScript, Angular, and NgRx.",
+      excerpt: "Local CPU semantic linter for TypeScript, Angular, and NgRx.",
       text: "SemLint local CPU semantic linter TypeScript Angular NgRx LoRA gemma",
     },
   ];
@@ -744,7 +759,6 @@ function build() {
     searchIndex.push(searchEntry);
   });
 
-  // Search index, 404, and .nojekyll
   writePage("search-index.json", JSON.stringify(searchIndex, null, 2));
   writePage("404.html", renderNotFoundPage());
   writePage(".nojekyll", "");

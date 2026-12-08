@@ -17,7 +17,7 @@ Flags Angular template event handlers named after the triggering DOM or UI event
 
 The official [Angular Style Guide](https://angular.dev/style-guide) advises naming event handlers after **what they do**, not **which event triggered them**. Action-oriented names make templates self-documenting and stay accurate even when the triggering UI interaction changes (for example, from a click to a keyboard shortcut).
 
-**Why AST-only linting isn't enough:** Regex rules that ban words like `click`, `change`, `focus`, or `input` break on legitimate domain actions whose object happens to be a DOM term — such as `trackClickConversion()`, `recordChangeHistory()`, or `highlightActiveField()`.
+**Why AST-only linting isn't enough:** Regex rules that ban words like `click`, `change`, `focus`, or `input` break on valid domain actions whose object happens to be a DOM term, such as `trackClickConversion()`, `recordChangeHistory()`, or `highlightActiveField()`.
 
 ---
 

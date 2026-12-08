@@ -25,7 +25,7 @@ The official [Angular Signals guide](https://angular.dev/guide/signals#when-not-
 
 ### Incorrect (Flagged)
 
-- **Synchronous derived state** written into a signal — use `computed()`:
+- **Synchronous derived state** written into a signal (use `computed()`):
 
 ```ts
 effect(() => {
@@ -37,7 +37,7 @@ effect(() => {
 });
 ```
 
-- **Linked resets or dependent defaults** — use `linkedSignal()`:
+- **Linked resets or dependent defaults** (use `linkedSignal()`):
 
 ```ts
 effect(() => {
@@ -51,7 +51,7 @@ effect(() => {
 });
 ```
 
-- **Async fetching into loading/data/error signals** — use `resource()` or `rxResource()`:
+- **Async fetching into loading/data/error signals** (use `resource()` or `rxResource()`):
 
 ```ts
 effect(() => {

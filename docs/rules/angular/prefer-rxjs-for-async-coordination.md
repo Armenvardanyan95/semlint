@@ -1,6 +1,6 @@
 # `angular/prefer-rxjs-for-async-coordination`
 
-Flags code that manually re-invents RxJS async stream operators — debounce, throttle, `switchMap` cancellation/race guards, polling, retry/backoff loops, `bufferTime` batching, or `concatMap` promise queues — inside `effect()`, `resource()`, or class methods where RxJS (`toObservable`/`toSignal`, `rxResource`) should be used instead.
+Flags code that manually re-implements RxJS async stream operators (debounce, throttle, `switchMap` cancellation/race guards, polling, retry/backoff loops, `bufferTime` batching, or `concatMap` promise queues) inside `effect()`, `resource()`, or class methods where RxJS (`toObservable`/`toSignal`, `rxResource`) should be used instead.
 
 | Property | Value |
 | --- | --- |
