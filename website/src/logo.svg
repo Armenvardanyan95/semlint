@@ -1,6 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect x="2" y="2" width="28" height="28" rx="4" stroke="#f05a28" stroke-width="2.2" />
-  <path d="M11.5 10.5L6.5 16L11.5 21.5" stroke="#f05a28" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" />
-  <path d="M20.5 10.5L25.5 16L20.5 21.5" stroke="#f05a28" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" />
-  <path d="M17.5 9L14.5 23" stroke="#edf2f0" stroke-width="2.2" stroke-linecap="square" />
+  <defs>
+    <linearGradient id="sl-g" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#4f46e5" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="28" height="28" rx="6" fill="url(#sl-g)" fill-opacity="0.14" stroke="url(#sl-g)" stroke-width="2" />
+  <path d="M11.5 10.5L6.5 16L11.5 21.5" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M20.5 10.5L25.5 16L20.5 21.5" stroke="#818cf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M17.5 9.5L14.5 22.5" stroke="#e0f2fe" stroke-width="2.2" stroke-linecap="round" />
 </svg>

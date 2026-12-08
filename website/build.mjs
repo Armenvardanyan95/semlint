@@ -411,7 +411,7 @@ function renderShell({ title, description, activeRoute, bodyHtml }) {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <script>
@@ -624,7 +624,7 @@ function renderHomePage() {
     <main>
       <header class="front-masthead">
         <div class="front-masthead-inner">
-          <h1>Semantic lint rules that run on your CPU<span class="accent-mark">.</span></h1>
+          <h1>Semantic lint rules that run on your CPU</h1>
           <p class="front-summary">
             SemLint pairs TypeScript and Angular AST extractors with 1.83 MB LoRA adapters over a local <code>gemma-3-270m-it</code> base model. No API keys, no GPU, and no free-form text generation.
           </p>
