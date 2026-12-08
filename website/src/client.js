@@ -89,22 +89,130 @@
     if (headings[0]) setActive(headings[0].id);
   }
 
-  // Copy buttons (code blocks + hero install command)
+  // Copy buttons
   document.querySelectorAll("[data-copy-text]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const text = btn.getAttribute("data-copy-text") || "";
       try {
         await navigator.clipboard.writeText(text);
         const orig = btn.textContent;
-        btn.textContent = "Copied!";
+        btn.textContent = "Copied";
         setTimeout(() => {
           btn.textContent = orig;
-        }, 1600);
+        }, 1500);
       } catch {
         // ignore clipboard permission errors
       }
     });
   });
+
+  // Interactive Rule & Calibration Workbench on the front page
+  const wbRoot = document.querySelector("[data-workbench]");
+  const wbDataEl = document.getElementById("wb-data");
+  if (wbRoot && wbDataEl) {
+    const rules = JSON.parse(wbDataEl.textContent || "[]");
+    let activeIdx = 0;
+    let viewMode = "source"; // "source" | "snippet"
+    let threshold = 0.85;
+
+    const tabs = [...wbRoot.querySelectorAll("[data-wb-tab]")];
+    const modeBtns = [...wbRoot.querySelectorAll("[data-wb-mode]")];
+    const slider = wbRoot.querySelector("[data-wb-threshold]");
+    const thresholdOut = wbRoot.querySelector("[data-wb-threshold-val]");
+    const tempOut = wbRoot.querySelector("[data-wb-temp]");
+    const docLink = document.querySelector("[data-wb-doc-link]");
+
+    const failCodeEl = wbRoot.querySelector("[data-wb-fail-code]");
+    const passCodeEl = wbRoot.querySelector("[data-wb-pass-code]");
+    const failVerdictEl = wbRoot.querySelector("[data-wb-fail-verdict]");
+    const passVerdictEl = wbRoot.querySelector("[data-wb-pass-verdict]");
+    const failProbEl = wbRoot.querySelector("[data-wb-fail-prob]");
+    const passProbEl = wbRoot.querySelector("[data-wb-pass-prob]");
+    const failFillEl = wbRoot.querySelector("[data-wb-fail-fill]");
+    const passFillEl = wbRoot.querySelector("[data-wb-pass-fill]");
+    const failDeltaEl = wbRoot.querySelector("[data-wb-fail-delta]");
+    const passDeltaEl = wbRoot.querySelector("[data-wb-pass-delta]");
+    const pins = [...wbRoot.querySelectorAll("[data-wb-pin]")];
+    const diagEl = wbRoot.querySelector("[data-wb-diag]");
+
+    const sigmoid = (x) => 1 / (1 + Math.exp(-Math.max(-50, Math.min(50, x))));
+
+    function renderWorkbench() {
+      const rule = rules[activeIdx];
+      if (!rule) return;
+
+      tabs.forEach((t, i) => t.setAttribute("aria-selected", String(i === activeIdx)));
+      modeBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.getAttribute("data-wb-mode") === viewMode)));
+
+      const failProb = sigmoid(rule.failDelta / rule.temperature);
+      const passProb = sigmoid(rule.passDelta / rule.temperature);
+      const failFlagged = failProb >= threshold;
+      const passFlagged = passProb >= threshold;
+
+      if (failCodeEl) failCodeEl.innerHTML = viewMode === "source" ? rule.failSourceHtml : rule.failSnippetHtml;
+      if (passCodeEl) passCodeEl.innerHTML = viewMode === "source" ? rule.passSourceHtml : rule.passSnippetHtml;
+
+      if (failVerdictEl) {
+        failVerdictEl.textContent = failFlagged ? "Warning" : "Below threshold";
+        failVerdictEl.className = `wb-verdict ${failFlagged ? "fail" : "pass"}`;
+      }
+      if (passVerdictEl) {
+        passVerdictEl.textContent = passFlagged ? "Warning" : "Pass";
+        passVerdictEl.className = `wb-verdict ${passFlagged ? "fail" : "pass"}`;
+      }
+
+      if (failProbEl) failProbEl.textContent = `P(FAIL) = ${failProb.toFixed(3)}`;
+      if (passProbEl) passProbEl.textContent = `P(FAIL) = ${passProb.toFixed(3)}`;
+
+      if (failFillEl) {
+        failFillEl.style.width = `${Math.max(2, failProb * 100)}%`;
+        failFillEl.className = `wb-meter-fill ${failFlagged ? "fail" : "pass"}`;
+      }
+      if (passFillEl) {
+        passFillEl.style.width = `${Math.max(2, passProb * 100)}%`;
+        passFillEl.className = `wb-meter-fill ${passFlagged ? "fail" : "pass"}`;
+      }
+
+      pins.forEach((pin) => {
+        pin.style.left = `${threshold * 100}%`;
+      });
+
+      if (failDeltaEl) failDeltaEl.textContent = `Δ = ${rule.failDelta >= 0 ? "+" : ""}${rule.failDelta.toFixed(2)}`;
+      if (passDeltaEl) passDeltaEl.textContent = `Δ = ${rule.passDelta >= 0 ? "+" : ""}${rule.passDelta.toFixed(2)}`;
+      if (thresholdOut) thresholdOut.textContent = threshold.toFixed(2);
+      if (tempOut) tempOut.textContent = `T = ${rule.temperature}`;
+      if (docLink) docLink.setAttribute("href", rule.href);
+
+      if (diagEl) {
+        if (failFlagged) {
+          diagEl.innerHTML = `<span class="diag-loc">${rule.file}:${rule.line}:1</span>  <span class="diag-sev">warning</span>  ${rule.message}  <span class="diag-rule">(${rule.id}, ${(failProb * 100).toFixed(1)}%)</span>`;
+        } else {
+          diagEl.innerHTML = `<span class="diag-loc">${rule.file}</span>  0 warnings at --threshold ${threshold.toFixed(2)} <span class="diag-rule">(score ${(failProb * 100).toFixed(1)}% &lt; ${(threshold * 100).toFixed(0)}%)</span>`;
+        }
+      }
+    }
+
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => {
+        activeIdx = i;
+        renderWorkbench();
+      });
+    });
+
+    modeBtns.forEach((b) => {
+      b.addEventListener("click", () => {
+        viewMode = b.getAttribute("data-wb-mode") || "source";
+        renderWorkbench();
+      });
+    });
+
+    slider?.addEventListener("input", () => {
+      threshold = Number(slider.value);
+      renderWorkbench();
+    });
+
+    renderWorkbench();
+  }
 
   // Instant search modal (Cmd+K / Ctrl+K / "/")
   const searchModal = document.querySelector(".search-modal");
