@@ -139,10 +139,19 @@ Both files use JSON Lines format with one JSON object per line:
 - **Match PASS and FAIL snippet lengths:** Avoid making all PASS examples short (3–6 lines) and all FAIL examples long (15–20 lines). Length skew causes the model to flag long benign code in real repositories.
 - **Include contrastive pairs & hard negatives (30%+):** For every FAIL pattern, include PASS examples that share the same surface syntax or keywords but have valid intent (e.g., `this.cache.set(...)` vs. `this.total.set(...)`, or `trackClickConversion()` vs. `handleButtonClick()`).
 
-### 7. Register the Rule & Add Rule Docs
+### 7. Register the Rule, Add Rule Docs & Update the Docs Website
+
+Every new rule PR must also register its user-facing documentation and wire it into the static docs website (`website/`, deployed to `https://armenvardanyan.dev/semlint/`):
 
 1. Export and register your rule in `packages/<namespace>/src/index.ts`.
-2. Add user-facing documentation at `docs/rules/<namespace>/<rule-name>.md` and add a row to [docs/rules/README.md](./docs/rules/README.md) (see existing rule docs for the exact template).
+2. Add user-facing documentation at `docs/rules/<namespace>/<rule-name>.md` (see existing rule docs for the template) and add a row to [docs/rules/README.md](./docs/rules/README.md).
+3. Register the rule in [website/build.mjs](./website/build.mjs):
+   - Add the page entry to `GUIDE_SECTIONS` under the appropriate namespace section (or add a new section if it is the first rule in a pack).
+   - Update `rulesTable` (and `buildWorkbenchRules()` for shipped rules) in `renderHomePage()`.
+4. Verify the docs website builds cleanly:
+   ```bash
+   cd website && npm ci && npm run build
+   ```
 
 ---
 
@@ -162,11 +171,13 @@ Run all checks locally before opening your pull request:
 npm run build
 npm test
 npm run check:rules
+(cd website && npm ci && npm run build)
 ```
 
 - [ ] PR targets `staging` (for new or modified rules)
 - [ ] `rule.json` has `adapter.url: null` and `adapter.sha256: null` (for untrained rules)
 - [ ] `extractor.ts` passes purity guardrails and has comprehensive unit tests in `extractor.spec.ts`
 - [ ] `train.jsonl` (30–60 seeds) and `eval.jsonl` (100–150 cases) have zero overlap, balanced lengths, and contrastive hard negatives
-- [ ] `RUBRIC.md` and `docs/rules/<namespace>/<rule-name>.md` clearly document PASS and FAIL cases
+- [ ] `RUBRIC.md`, `docs/rules/<namespace>/<rule-name>.md`, and `docs/rules/README.md` clearly document PASS and FAIL cases
+- [ ] `website/build.mjs` is updated (`GUIDE_SECTIONS` + `rulesTable`) and `cd website && npm run build` passes
 - [ ] `npm run build`, `npm test`, and `npm run check:rules` all pass
