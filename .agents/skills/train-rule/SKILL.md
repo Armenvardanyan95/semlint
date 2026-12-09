@@ -48,16 +48,19 @@ Read `<out-dir>/manifest.json` and review with the maintainer:
 ## Step 4: Real-World Holdout Audit
 Before promoting a new rule to `main`, run the CLI against holdout MIT Angular/NgRx repos using `--adapter <ruleId>=<out-dir>/<slug>.f16.gguf` and manually inspect warnings for real-world precision.
 
-## Step 5: Publish Release & Promote to `main`
+## Step 5: Publish Release, Update Docs/Website & Promote to `main`
 1. Upload `<slug>.f16.gguf` and `manifest.json` to a GitHub Release (tagged e.g. `<slug>-v<version>`).
 2. Update `packages/<namespace>/src/rules/<rule-name>/rule.json`:
    - `temperature`: `<calibration.temperature>`
    - `adapter.url`: GitHub Release asset download URL
    - `adapter.sha256`: `<adapter.sha256>` from `manifest.json`
-3. Run strict main-branch verification:
+3. Update documentation and the static docs website:
+   - Create/update `docs/rules/<namespace>/<rule-name>.md`, `docs/rules/README.md`, and `README.md` with final verified eval/holdout numbers.
+   - Update `website/build.mjs` (`GUIDE_SECTIONS`, `rulesTable`, and `buildWorkbenchRules()`) and verify `(cd website && npm run build)` succeeds cleanly.
+4. Run strict main-branch verification:
    ```bash
    npm run build
    npm test
    npm run check:rules -- --strict-main --check-lockstep origin/main
    ```
-4. Commit to `staging` and open the promotion PR to `main` including the `manifest.json` eval summary table.
+5. Commit to `staging` and open the promotion PR to `main` including the `manifest.json` eval summary table.
